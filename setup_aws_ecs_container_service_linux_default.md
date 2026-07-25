@@ -48,9 +48,16 @@ Assume there is a scratchpad "aws_ecs_nginx_task" attachment "1777717611_32_aws_
     "memory": "cloudadoptin_Enter the memory in MB (Ex: 512 for 512 MB of RAM)_"
 }  
 ```  
-Assume a VPC vpc-03a2557a68f99cc4b with subnets subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80 and security group sg-01bdf05f3eb7e4737 exists.
-Assume 2 ubuntu vms exists with AMI ami-02d26659fd82cf299, one with name 'UbuntuVM' and another   
-Run setup_aws_ecs_container_service_linux_default task, give below values in sequence for each prompt when prompted:  
+Assume a VPC vpc-03a2557a68f99cc4b with subnets subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80 and security group sg-01bdf05f3eb7e4737 exists.  
+
+Assume 2 ubuntu vms exists with AMI ami-02d26659fd82cf299, one with name 'UbuntuVM' and another with name 'ubuntuEcs1'.  
+
+In Cloud -> VMs page select 'ubuntuEcs1' then execute tasks setup_aws_cli_linux_default, setup_docker_container_engine_linux_default and setup_aws_ec2_ecs_container_agent_linux_default. Enter below value when setup_aws_ec2_ecs_container_agent_linux_default prompts  
+```  
+test-cluster17  
+```  
+
+In Cloud -> VMs page select 'UbuntuVM' then execute tasks setup_aws_cli_linux_default, setup_jq_json_processor_linux_default. Run setup_aws_ecs_container_service_linux_default task, enter below values in sequence when prompted:  
 ```  
 aws_ecs_nginx_task  
 1777717611_32_aws_ecs_nginx_task.txt  
@@ -66,3 +73,4 @@ nginx:latest
 awsvpc  
 testnginx  
 ```  
+Upon successful execution in AWS Console will show a Load Balancer 'test-app-alb', an ECS Cluster 'test-cluster17' running 1 Nginx container can be found. In EC2 -> Load Balancer page select the load balancer 'test-app-alb', copy the Load Balancer url (ex: http://test-app-alb-1658280223.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page.
