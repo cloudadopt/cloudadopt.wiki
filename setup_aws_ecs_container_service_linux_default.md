@@ -23,7 +23,7 @@ In the EC2 launch type, tasks are run on Amazon EC2 instances registered to your
 
 A single task can have multiple containers, all those containers are placed together on the exact same underlying host, all share the same lifecycle (they are started and stopped together), the same network interface.
 
-Testing:  
+**Testing:**  
 Assume there is a scratchpad `aws_ecs_nginx_task` attachment `1777717611_32_aws_ecs_nginx_task.txt` with below code:  
 ```json  
 {
