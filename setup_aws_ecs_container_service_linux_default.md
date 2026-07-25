@@ -22,3 +22,47 @@ In the Fargate launch type, tasks are run on serverless compute infrastructure f
 In the EC2 launch type, tasks are run on Amazon EC2 instances registered to your ECS cluster, where you are responsible for provisioning, scaling, and managing the underlying host servers (Pay for the server).  
 
 A single task can have multiple containers, all those containers are placed together on the exact same underlying host, all share the same lifecycle (they are started and stopped together), the same network interface.
+
+Testing:  
+Assume there is a scratchpad "aws_ecs_nginx_task" attachment "1777717611_32_aws_ecs_nginx_task.txt" with below code:  
+```json  
+{
+    "family": "cloudadoptin_Enter APP Name_",
+    "networkMode": "cloudadoptin_Enter network Mode (Ex: awsvpc)_",
+    "containerDefinitions": [{
+        "name": "cloudadoptin_Enter Container Name_",
+        "image": "cloudadoptin_Enter Image URI (Ex: nginx:latest)_",
+        "portMappings": [{"containerPort": cloudadoptin_Enter Port Number (Ex: 80)_, "hostPort": cloudadoptinrep_Enter Port Number (Ex: 80)_, "protocol": "tcp"}],
+        "logConfiguration": {
+            "logDriver": "awslogs",
+            "options": {
+                "awslogs-group": "/ecs/cloudadoptinrep_Enter APP Name_",
+                "awslogs-region": "cloudadoptaws_region",
+                "awslogs-stream-prefix": "ecs",
+                "awslogs-create-group": "true"
+            }
+        }
+    }],
+    "requiresCompatibilities": ["EC2"],
+    "cpu": "cloudadoptin_Enter the number of CPU units (Ex: 256 for 0.25 vCPU, 1024 for 1 vCPU)_",
+    "memory": "cloudadoptin_Enter the memory in MB (Ex: 512 for 512 MB of RAM)_"
+}  
+```  
+Assume a VPC vpc-03a2557a68f99cc4b with subnets subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80 and security group sg-01bdf05f3eb7e4737 exists.
+Assume 2 ubuntu vms exists with AMI ami-02d26659fd82cf299, one with name 'UbuntuVM' and another   
+Run setup_aws_ecs_container_service_linux_default task, give below values in sequence for each prompt when prompted:  
+```  
+aws_ecs_nginx_task  
+1777717611_32_aws_ecs_nginx_task.txt  
+test-app  
+test-cluster17  
+vpc-03a2557a68f99cc4b  
+subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80  
+sg-01bdf05f3eb7e4737  
+EC2  
+1
+nginx:latest  
+80  
+awsvpc  
+testnginx  
+```  
