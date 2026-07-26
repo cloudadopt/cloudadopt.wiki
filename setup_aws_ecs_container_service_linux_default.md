@@ -75,4 +75,4 @@ test-cluster17
 EC2  
 1
 ```  
-Upon successful execution, in AWS Console a Load Balancer `'test-app-alb'`, an ECS Cluster `'test-cluster17'` running 1 Nginx container can be found. In EC2 -> Load Balancer page select the load balancer `'test-app-alb'`, copy the Load Balancer url (ex: http://test-app-alb-1658280223.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page.
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer `'test-app-alb'`, an ECS Cluster `'test-cluster17'` running 1 Nginx container can be found. In Elastic container service -> clusters page, click on `'test-cluster17'` -> `'test-cluster17'` page Tasks tab shows the running tasks. In EC2 -> Load Balancer page select the load balancer `'test-app-alb'`, copy DNS name (ex: http://test-app-alb-1658280223.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page.
