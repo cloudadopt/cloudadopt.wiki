@@ -62,15 +62,17 @@ In Cloud -> VMs page select `'UbuntuVM'` then execute tasks `setup_aws_cli_linux
 aws_ecs_nginx_task  
 1777717611_32_aws_ecs_nginx_task.txt  
 test-app  
-test-cluster17  
+awsvpc  
+testnginx  
+nginx:latest  
+80  
+256  
+512  
 vpc-03a2557a68f99cc4b  
 subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80  
 sg-01bdf05f3eb7e4737  
+test-cluster17  
 EC2  
 1
-nginx:latest  
-80  
-awsvpc  
-testnginx  
 ```  
 Upon successful execution, in AWS Console a Load Balancer `'test-app-alb'`, an ECS Cluster `'test-cluster17'` running 1 Nginx container can be found. In EC2 -> Load Balancer page select the load balancer `'test-app-alb'`, copy the Load Balancer url (ex: http://test-app-alb-1658280223.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page.
