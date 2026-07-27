@@ -60,7 +60,7 @@ test-cluster17
 In Cloud -> VMs page select `'UbuntuVM'` then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_ecs_container_service_linux_default` task, enter below values in sequence when prompted:  
 ```  
 aws_ecs_nginx_task  
-1777717611_32_aws_ecs_nginx_task.txt  
+1785142319_24_aws_ecs_nginx_task.txt  
 test-app  
 awsvpc  
 testnginx  
