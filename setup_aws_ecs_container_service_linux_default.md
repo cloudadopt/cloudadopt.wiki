@@ -24,7 +24,7 @@ In the EC2 launch type, tasks are run on Amazon EC2 instances registered to your
 A single task can have multiple containers, all those containers are placed together on the exact same underlying host, all share the same lifecycle (they are started and stopped together), the same network interface.
 
 **Testing:**  
-AWS IAM account with permissions AmazonECS_FullAccess, ElasticLoadBalancingFullAccess. 
+AWS IAM account with permissions AmazonECS_FullAccess, ElasticLoadBalancingFullAccess and below inline permissions. 
 
 Visit AWS website (https://console.aws.amazon.com/console/home), create below inline policy named `AllowCloudWatchLogsFromEC2Instance` for the IAM user used with CloudAdopt:  
 ```json
@@ -129,4 +129,4 @@ test-cluster17
 EC2  
 1
 ```  
-Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer `'test-app-alb'`, an ECS Cluster `'test-cluster17'` running 1 Nginx container can be found. In Elastic container service -> clusters page, click on `'test-cluster17'` -> `'test-cluster17'` page Tasks tab shows the running tasks. In EC2 -> Load Balancer page select the load balancer `'test-app-alb'`, copy DNS name (ex: http://test-app-alb-1658280223.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page. CloudWatch -> Log management page Log Groups tab shows `/ecs/test-app` log group, click on the `/ecs/test-app' group page  Log Streams tab shows the captured log files.
+Amazon ECS will pull the `nginx:latest` image directly from Docker Hub, which is the default public container registry. Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer `'test-app-alb'`, an ECS Cluster `'test-cluster17'` running 1 Nginx container can be found. In Elastic container service -> clusters page, click on `'test-cluster17'` -> `'test-cluster17'` page Tasks tab shows the running tasks. In EC2 -> Load Balancer page select the load balancer `'test-app-alb'`, copy DNS name (ex: http://test-app-alb-1658280223.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page. CloudWatch -> Log management page Log Groups tab shows `/ecs/test-app` log group, click on the `/ecs/test-app' group page  Log Streams tab shows the captured log files.
