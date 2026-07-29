@@ -111,7 +111,7 @@ In Cloud -> VMs page select `'ubuntuEcs1'` then execute tasks `setup_aws_cli_lin
 test-cluster17  
 ```  
 
-In Cloud -> VMs page select `'UbuntuVM'` then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_ecs_container_service_linux_default` task, enter below values in sequence when prompted:  
+In Cloud -> VMs page select `UbuntuVM` then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_ecs_container_service_linux_default` task, enter below values in sequence when prompted:  
 ```  
 aws_ecs_nginx_task  
 1785142319_24_aws_ecs_nginx_task.txt  
@@ -130,3 +130,5 @@ EC2
 1
 ```  
 Amazon ECS will pull the `nginx:latest` image directly from Docker Hub, which is the default public container registry. Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer `'test-app-alb'`, an ECS Cluster `'test-cluster17'` running 1 Nginx container can be found. In Elastic container service -> clusters page, click on `'test-cluster17'` -> `'test-cluster17'` page Tasks tab shows the running tasks. In EC2 -> Load Balancer page select the load balancer `'test-app-alb'`, copy DNS name (ex: http://test-app-alb-1658280223.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page. CloudWatch -> Log management page Log Groups tab shows `/ecs/test-app` log group, click on the `/ecs/test-app' group page  Log Streams tab shows the captured log files.
+
+Run `cleanup_aws_ecs_service_linux_default` task to teardown the above created ECS infrastructure when it is no longer needed. Remember when launch type is EC2, user has to explicitly delete the provisioned EC2 instances. 
