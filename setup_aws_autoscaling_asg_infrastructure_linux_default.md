@@ -27,7 +27,19 @@ As soon as ASG launches a compute resource, new compute resource registers its I
 Cloud Map’s three-tier structure:
 * Namespace: The highest level. It defines the logical boundary for your applications (e.g., myapp.internal).
 * Service: A specific component within that namespace (e.g., auth-api or database).
-* Instance: The actual running resource (e.g., a specific IP address and port where auth-api is currently running).
+* Instance: The actual running resource (e.g., a specific IP address and port where auth-api is currently running).  
+
+A namespace determines how your services will discover each other. You have two main choices:
+* API calls only (HTTP): Services query Cloud Map via the AWS API to find endpoints. This is cheaper and works well if you want to pass custom attributes.
+* API calls and DNS queries: Cloud Map automatically creates an Amazon Route 53 hosted zone. Services can discover each other using standard DNS lookups (e.g., ping auth-api.myapp.internal).  
+
+When you configure AWS Cloud Map to use DNS queries, you are essentially provisioning an under-the-hood integration with Amazon Route 53. Because of this, your costs will be a combination of Cloud Map registry charges and Route 53 DNS charges.  
+Here is the exact breakdown of the costs involved:
+* Resource Registration (Cloud Map Charge)
+* Hosted Zone (Route 53 Charge)
+* DNS Queries (Route 53 Charge)
+* Health Checks (Optional Route 53 Charge)
+
 
 
 For CloudMap with cutstom healthcheck type ensure below configuration:
