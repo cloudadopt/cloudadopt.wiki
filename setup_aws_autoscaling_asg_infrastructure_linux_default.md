@@ -45,6 +45,10 @@ When you create a namespace, you get to define the root domain name.
 * Private DNS Namespaces: If you create a private namespace (which only resolves inside your specific AWS VPC), you can use literally any name you want. You do not need to purchase or register it. For example, you could name it internal.system, corp.local, or secure-backend.net.
 * Public DNS Namespaces: If you want the DNS name to be resolvable on the public internet, you must use a real domain that you actually own and have hosted in Amazon Route 53 (like api.yourdomain.com).  
 
+**Custom Health Checks:** Custom Health Checks are a must if:
+* Your instances are in a Private Subnet without public IP addresses (because standard Route 53 health checkers live on the public internet and cannot reach private IPs).
+* You are using an HTTP-only namespace.
+* Your definition of "Healthy" is complex (e.g., the web server is running, but you only want to report "Healthy" to Cloud Map if the web server can also successfully connect to the database).
 
 
 
