@@ -57,4 +57,9 @@ The subnets you provide for the ASG/Lambda have a path to a NAT Gateway (so the 
 Or, if you are using private subnets without a NAT Gateway, ensure your VPC has DNS hostnames and DNS resolution enabled so the script successfully builds the internal VPC Endpoints for Boto3.
 Your Security Group allows inbound HTTPS (Port 443) from itself.
 
-**Testing:**
+**Testing Load balancer:**
+AWS IAM account with permissions AmazonEC2FullAccess, AmazonS3FullAccess, ElasticLoadBalancingFullAccess.
+Assume a VPC vpc-03a2557a68f99cc4b with subnets subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80 and security group sg-01bdf05f3eb7e4737 exists.
+
+Assume a SLES16 vm launched with AMI ami-060fe07d9a47b94c0 named 'SlesVM'.  
+n Cloud -> VMs page select SlesVM then execute tasks setup_aws_cli_linux_default, setup_jq_json_processor_linux_default. Run setup_aws_autoscaling_asg_infrastructure_linux_default, enter below values in sequence when prompted:
