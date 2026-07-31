@@ -38,7 +38,8 @@ Here is the exact breakdown of the costs involved:
 * Resource Registration (Cloud Map Charge)
 * Hosted Zone (Route 53 Charge)
 * DNS Queries (Route 53 Charge)
-* Health Checks (Optional Route 53 Charge)
+* Health Checks (Optional Route 53 Charge)  
+Cloud Map builds the final DNS name by combining the Service Name and the Namespace.
 
 
 
