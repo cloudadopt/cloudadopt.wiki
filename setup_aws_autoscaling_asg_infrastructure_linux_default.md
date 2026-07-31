@@ -89,5 +89,8 @@ HTTP
 1  
 2  
 1
-70.0
+70.0  
 ```  
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer 'testASGLBName1', an ASG 'testASGName1' running 1 Nginx container can be found. In Elastic container service -> clusters page, click on 'test-cluster17' -> 'test-cluster17' page Tasks tab shows the running tasks. In EC2 -> Load Balancer page select the load balancer 'test-app-alb', copy DNS name (ex: http://test-app-alb-1658280223.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page. CloudWatch -> Log management page Log Groups tab shows /ecs/test-app log group, click on the `/ecs/test-app' group page Log Streams tab shows the captured log files.
+
+Run cleanup_aws_ecs_service_linux_default task to teardown the above created ECS infrastructure when it is no longer needed. Remember when launch type is EC2, user has to explicitly delete the provisioned EC2 instances.
