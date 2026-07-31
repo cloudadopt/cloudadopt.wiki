@@ -1,6 +1,10 @@
 **Prerequisites:** This task must be executed on a machine with the AWS CLI and jq already installed.
 if loadbalancer, in awsconsole ec2->load balancer ->load balancer name page copy dns name and try in browser.
 
+**Note for Load Balancer:** Load balancer attracts a monthly charge and data processing fees for every gigabyte of traffic that flows through it
+
+**Note for Cloud Map:** You are charged for the number of active IP addresses currently stored in the Cloud Map.You are charged every time Cloud Map service discovery is used. If  Cloud Map use standard DNS queries (use domain like backend.domainname.local instead of making an explicit AWS API call), you pay Amazon Route 53 rates for DNS Hosted Zone and DNS Queries.
+
 **AWS Auto Scaling (ASG):** AWS Auto Scaling is a service that automatically adjusts your compute resources based on real-time application demand. When you create an ASG, you establish the boundaries for your scale: 
 * Minimum Capacity: The absolute lowest number of instances that must be running at all times (e.g., 2 instances for high availability).
 * Maximum Capacity: The upper limit of instances to prevent runaway costs during massive traffic spikes.
