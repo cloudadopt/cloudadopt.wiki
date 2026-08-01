@@ -204,5 +204,12 @@ testASGTemplate1
 yes  
 yes   
 ```  
+Run `cleanup_aws_cloudmap_linux_default` task to tear down Cloud Map namespace and service, enter below values in sequence when prompted:  
+``` 
+test.internal 
+test-api  
+YES     
+```  
+
 Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.
 
