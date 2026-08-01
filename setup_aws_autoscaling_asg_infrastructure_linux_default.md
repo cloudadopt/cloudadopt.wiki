@@ -48,9 +48,7 @@ When you create a namespace, you get to define the root domain name.
 **Custom Health Checks:** Custom Health Checks are a must if:
 * Your instances are in a Private Subnet without public IP addresses (because standard Route 53 health checkers live on the public internet and cannot reach private IPs).
 * You are using an HTTP-only namespace.
-* Your definition of "Healthy" is complex (e.g., the web server is running, but you only want to report "Healthy" to Cloud Map if the web server can also successfully connect to the database).
-
-
+* Your definition of "Healthy" is complex (e.g., the web server is running, but you only want to report "Healthy" to Cloud Map if the web server can also successfully connect to the database).  
 
 For CloudMap with cutstom healthcheck type ensure below configuration:
 The subnets you provide for the ASG/Lambda have a path to a NAT Gateway (so the script doesn't skip creating the VPC Endpoints).
@@ -59,10 +57,10 @@ Your Security Group allows inbound HTTPS (Port 443) from itself.
 
 **Testing Load balancer approach:**
 AWS IAM account with permissions AmazonEC2FullAccess, AmazonS3FullAccess, ElasticLoadBalancingFullAccess.
-Assume a VPC vpc-03a2557a68f99cc4b with subnets subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80 and security group sg-01bdf05f3eb7e4737 exists.
+Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.
 
-Assume a ubuntu-noble-24.04 vm launched with AMI ami-001e7cc215773c7fb named 'UbuntuVM'.  
-In Cloud -> VMs page select SlesVM then execute tasks setup_aws_cli_linux_default, setup_jq_json_processor_linux_default. Run setup_aws_autoscaling_asg_infrastructure_linux_default, enter below values in sequence when prompted:  
+Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
+In Cloud -> VMs page select SlesVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
 ```  
 setup_aws_cli_linux_default,setup_nginx_linux_default    
 s3-asg1  
@@ -90,7 +88,14 @@ HTTP
 1
 70.0  
 ```  
-Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer 'testASGLBName1', an ASG 'testASGName1' running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on 'testASGName1' -> 'testASGName1' page Instance management tab shows the running VM. In EC2 -> Load Balancer page select the load balancer 'testASGLBName1', copy DNS name (ex: http://testASGLBName1-1613799513.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page.
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer `testASGLBName1`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In EC2 -> Load Balancer page select the load balancer `testASGLBName1`, copy DNS name (ex: http://testASGLBName1-1613799513.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page.
 
-Run cleanup_aws_autoscaling_asg_infrastructure_default task to teardown the above created ASG infrastructure when it is no longer needed. Manually cleanup files under s3-asg1 bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG  and click on Delete button and provide confirmation message for deletion.
+Run `cleanup_aws_autoscaling_asg_infrastructure_default` task to tear down the above created ASG infrastructure when it is no longer needed, enter below values in sequence when prompted:  
+``` 
+testASGName1  
+testASGTemplate1  
+yes  
+yes   
+```  
+Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.
 
