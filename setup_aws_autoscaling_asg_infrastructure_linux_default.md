@@ -202,7 +202,7 @@ http
 1
 70.0  
 ```  
-Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.internal` with a service `test-api', an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.internal` -> 'test-api' service Discoverable by `API Calls Only` can be found. 2 lambda functions can be found under Lambda -> Functions, one is `testASGName1-SERVICE-CloudMap-Sync` another is `testASGName1-SERVICE-HealthMonitor`. Click on `testASGName1-SERVICE-HealthMonitor` and health statistics can watched by clicking on the Monitor tab.
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.internal` with a service `test-api`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.internal` -> 'test-api' service Discoverable by `API Calls Only` can be found. 2 lambda functions can be found under Lambda -> Functions, one is `testASGName1-SERVICE-CloudMap-Sync` another is `testASGName1-SERVICE-HealthMonitor`. Click on `testASGName1-SERVICE-HealthMonitor` and health statistics can watched by clicking on the Monitor tab.
 
 Run `cleanup_aws_autoscaling_asg_infrastructure_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted:  
 ``` 
