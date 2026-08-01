@@ -1,18 +1,23 @@
-**Prerequisites:** This task must be executed on a machine with the AWS CLI and jq already installed.
+# Prerequisites 
+This task must be executed on a machine with the AWS CLI and jq already installed.
 if loadbalancer, in awsconsole ec2->load balancer ->load balancer name page copy dns name and try in browser.
 
-**Note for Load Balancer:** Load balancer attracts a monthly charge and data processing fees for every gigabyte of traffic that flows through it
+# Note on Load Balancer 
+Load balancer attracts a monthly charge and data processing fees for every gigabyte of traffic that flows through it
 
-**Note for Cloud Map:** You are charged for the number of active IP addresses currently stored in the Cloud Map.You are charged every time Cloud Map service discovery is used. If  Cloud Map use standard DNS queries (use domain like backend.domainname.local instead of making an explicit AWS API call), you pay Amazon Route 53 rates for DNS Hosted Zone and DNS Queries.
+# Note on Cloud Map 
+You are charged for the number of active IP addresses currently stored in the Cloud Map.You are charged every time Cloud Map service discovery is used. If  Cloud Map use standard DNS queries (use domain like backend.domainname.local instead of making an explicit AWS API call), you pay Amazon Route 53 rates for DNS Hosted Zone and DNS Queries.
 
-**AWS Auto Scaling (ASG):** AWS Auto Scaling is a service that automatically adjusts your compute resources based on real-time application demand. When you create an ASG, you establish the boundaries for your scale: 
+# AWS Auto Scaling (ASG) 
+AWS Auto Scaling is a service that automatically adjusts your compute resources based on real-time application demand. When you create an ASG, you establish the boundaries for your scale: 
 * Minimum Capacity: The absolute lowest number of instances that must be running at all times (e.g., 2 instances for high availability).
 * Maximum Capacity: The upper limit of instances to prevent runaway costs during massive traffic spikes.
 * Desired Capacity: The target number of instances you want running right now.
 
 **Launch Template:** Before AWS can automatically spin up a new instance, it needs instructions on exactly what to build. The launch template defines the Amazon Machine Image (AMI), instance type (e.g., t3.medium), security groups, network settings, and storage volumes. 
 
-**Load Balancer:** AS ASG keeps manages compute resources in the background, Load Balancer can act as the single, static front door for your entire application. Load Balancer constantly pings the compute resources. If one server crashes or freezes, the Load Balancer instantly marks it as "Unhealthy" and reroutes all traffic to the remaining healthy servers until the ASG replaces the broken one. ASG sees the Load Balancer's Unhealthy flag. The ASG launches a brand-new, fresh EC2 instance to replace it, restoring your desired capacity.  
+## Load Balancer 
+AS ASG keeps manages compute resources in the background, Load Balancer can act as the single, static front door for your entire application. Load Balancer constantly pings the compute resources. If one server crashes or freezes, the Load Balancer instantly marks it as "Unhealthy" and reroutes all traffic to the remaining healthy servers until the ASG replaces the broken one. ASG sees the Load Balancer's Unhealthy flag. The ASG launches a brand-new, fresh EC2 instance to replace it, restoring your desired capacity.  
 A Load Balancer can be marked as internet-facing.For an internet-facing Load Balancer to actually work, it must be placed in Public Subnets. Here is how to verify that it is:
 * Still on the Load Balancer's Details tab, scroll down to the Network mapping section.
 * Note the Subnets it is attached to (e.g., subnet-0123abcd).
@@ -22,7 +27,8 @@ A Load Balancer can be marked as internet-facing.For an internet-facing Load Bal
 If that igw- route is missing, your Load Balancer is trapped in a private network, regardless of what its "Scheme" says.
 
 
-**Cloud Map (Service Registry):** If an Internal service has to use ASG managed compute resources, cost of a load balancer can be avoided by using CloudMap. ASG automatically registers newly launched compute resources private IP address in a private DNS registry (e.g., backend.domainname.local). Internal service can simply route traffic to backend.domainname.local. Unlike an Application Load Balancer, AWS Cloud Map (Service Discovery) does not have a native mechanism to tell the Auto Scaling Group (ASG) that your application has crashed.ASG only uses EC2 Health Checks. It only checks if the underlying virtual machine is powered on and the hypervisor can reach it.To solve this, you must implement Custom Health Checks.  
+## Cloud Map (Service Registry) 
+If an Internal service has to use ASG managed compute resources, cost of a load balancer can be avoided by using CloudMap. ASG automatically registers newly launched compute resources private IP address in a private DNS registry (e.g., backend.domainname.local). Internal service can simply route traffic to backend.domainname.local. Unlike an Application Load Balancer, AWS Cloud Map (Service Discovery) does not have a native mechanism to tell the Auto Scaling Group (ASG) that your application has crashed.ASG only uses EC2 Health Checks. It only checks if the underlying virtual machine is powered on and the hypervisor can reach it.To solve this, you must implement Custom Health Checks.  
 As soon as ASG launches a compute resource, new compute resource registers its IP (10.0.1.55) to Cloud Map. When a Service queries Cloud Map, Cloud Map returns current active list of IPs (e.g., 10.0.1.55 and 10.0.2.89), service will use on of the IPs. CloudMap constantly pings the instances. If 10.0.1.55 stops responding, immediately deletes it from active list of IPs. AWS Cloud Map does not natively have its own internal pinging engine. Instead, it delegates that responsibility to Amazon Route 53 or relies on Custom integrations. Route 53 (or your custom script) tells Cloud Map the instance is unhealthy. Cloud Map stops sending it traffic. The ASG detects the failure (via your custom script or a CloudWatch alarm). As the EC2 instance shuts down, the ASG automatically sends a DeregisterInstance command to Cloud Map, permanently deleting the IP address from the registry. The ASG does NOT know that Cloud Map is being used, the ASG has native, built-in communication with Load Balancers to handle registration and deregistration automatically, whereas Service Discovery requires you to build these custom User Data scripts and Lambda lifecycle hooks to keep the network accurate.  
 Cloud Map’s three-tier structure:
 * Namespace: The highest level. It defines the logical boundary for your applications (e.g., myapp.internal).
@@ -45,7 +51,8 @@ When you create a namespace, you get to define the root domain name.
 * Private DNS Namespaces: If you create a private namespace (which only resolves inside your specific AWS VPC), you can use literally any name you want. You do not need to purchase or register it. For example, you could name it internal.system, corp.local, or secure-backend.net.
 * Public DNS Namespaces: If you want the DNS name to be resolvable on the public internet, you must use a real domain that you actually own and have hosted in Amazon Route 53 (like api.yourdomain.com).  
 
-**Custom Health Checks:** Custom Health Checks are a must if:
+## Custom Health Checks 
+Custom Health Checks are a must if:
 * Your instances are in a Private Subnet without public IP addresses (because standard Route 53 health checkers live on the public internet and cannot reach private IPs).
 * You are using an HTTP-only namespace.
 * Your definition of "Healthy" is complex (e.g., the web server is running, but you only want to report "Healthy" to Cloud Map if the web server can also successfully connect to the database).  
@@ -55,7 +62,7 @@ The subnets you provide for the ASG/Lambda have a path to a NAT Gateway (so the 
 Or, if you are using private subnets without a NAT Gateway, ensure your VPC has DNS hostnames and DNS resolution enabled so the script successfully builds the internal VPC Endpoints for Boto3.
 Your Security Group allows inbound HTTPS (Port 443) from itself.
 
-**Testing Application Load balancer approach:**
+# Testing Application Load balancer approach
 AWS IAM account with permissions AmazonEC2FullAccess, AmazonS3FullAccess, ElasticLoadBalancingFullAccess.
 Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.
 
@@ -99,7 +106,7 @@ yes
 ```  
 Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.  
 
-**Testing Cloud Map approach:**
+# Testing Cloud Map approach:
 AWS IAM account with permissions `AmazonEC2FullAccess`, `AmazonS3FullAccess`, `AWSCloudMapFullAccess` and below inline permissions.  
 
 Visit AWS website (https://console.aws.amazon.com/console/home), create below inline policy named `CloudMap-Lambda-Deployment-Policy` for the IAM user used with CloudAdopt:  
