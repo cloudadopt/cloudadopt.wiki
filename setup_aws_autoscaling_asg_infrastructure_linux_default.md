@@ -60,7 +60,7 @@ AWS IAM account with permissions AmazonEC2FullAccess, AmazonS3FullAccess, Elasti
 Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.
 
 Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
-In Cloud -> VMs page select SlesVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
+In Cloud -> VMs page select `UbuntuVM` then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
 ```  
 setup_aws_cli_linux_default,setup_nginx_linux_default    
 s3-asg1  
@@ -159,7 +159,19 @@ Visit AWS website (https://console.aws.amazon.com/console/home), create below in
 Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.
 
 Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
-In Cloud -> VMs page select SlesVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
+In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
+Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted:  
+```     
+test-api  
+test.internal  
+HTTP  
+  
+CUSTOM  
+  
+  
+
+```
+Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
 ```  
 setup_aws_cli_linux_default,setup_nginx_linux_default    
 s3-asg1  
