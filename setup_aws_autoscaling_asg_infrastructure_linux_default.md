@@ -61,8 +61,8 @@ Your Security Group allows inbound HTTPS (Port 443) from itself.
 AWS IAM account with permissions AmazonEC2FullAccess, AmazonS3FullAccess, ElasticLoadBalancingFullAccess.
 Assume a VPC vpc-03a2557a68f99cc4b with subnets subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80 and security group sg-01bdf05f3eb7e4737 exists.
 
-Assume a SLES16 vm launched with AMI ami-060fe07d9a47b94c0 named 'SlesVM'.  
-n Cloud -> VMs page select SlesVM then execute tasks setup_aws_cli_linux_default, setup_jq_json_processor_linux_default. Run setup_aws_autoscaling_asg_infrastructure_linux_default, enter below values in sequence when prompted:  
+Assume a ubuntu-noble-24.04 vm launched with AMI ami-001e7cc215773c7fb named 'UbuntuVM'.  
+In Cloud -> VMs page select SlesVM then execute tasks setup_aws_cli_linux_default, setup_jq_json_processor_linux_default. Run setup_aws_autoscaling_asg_infrastructure_linux_default, enter below values in sequence when prompted:  
 ```  
 setup_aws_cli_linux_default,setup_nginx_linux_default    
 s3-asg1  
@@ -80,7 +80,6 @@ testASGLBTargetGroupName1
 HTTP
 80  
   
-EC2  
 ELB  
 1200  
 HTTP  
@@ -91,6 +90,7 @@ HTTP
 1
 70.0  
 ```  
-Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer 'testASGLBName1', an ASG 'testASGName1' running 1 Nginx container can be found. In Elastic container service -> clusters page, click on 'test-cluster17' -> 'test-cluster17' page Tasks tab shows the running tasks. In EC2 -> Load Balancer page select the load balancer 'test-app-alb', copy DNS name (ex: http://test-app-alb-1658280223.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page. CloudWatch -> Log management page Log Groups tab shows /ecs/test-app log group, click on the `/ecs/test-app' group page Log Streams tab shows the captured log files.
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer 'testASGLBName1', an ASG 'testASGName1' running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on 'testASGName1' -> 'testASGName1' page Instance management tab shows the running VM. In EC2 -> Load Balancer page select the load balancer 'testASGLBName1', copy DNS name (ex: http://testASGLBName1-1613799513.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page.
 
-Run cleanup_aws_ecs_service_linux_default task to teardown the above created ECS infrastructure when it is no longer needed. Remember when launch type is EC2, user has to explicitly delete the provisioned EC2 instances.
+Run cleanup_aws_autoscaling_asg_infrastructure_default task to teardown the above created ASG infrastructure when it is no longer needed. Manually cleanup files under s3-asg1 bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG  and click on Delete button and provide confirmation message for deletion.
+
