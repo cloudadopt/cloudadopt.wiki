@@ -55,8 +55,107 @@ The subnets you provide for the ASG/Lambda have a path to a NAT Gateway (so the 
 Or, if you are using private subnets without a NAT Gateway, ensure your VPC has DNS hostnames and DNS resolution enabled so the script successfully builds the internal VPC Endpoints for Boto3.
 Your Security Group allows inbound HTTPS (Port 443) from itself.
 
-**Testing Load balancer approach:**
+**Testing Application Load balancer approach:**
 AWS IAM account with permissions AmazonEC2FullAccess, AmazonS3FullAccess, ElasticLoadBalancingFullAccess.
+Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.
+
+Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
+In Cloud -> VMs page select SlesVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
+```  
+setup_aws_cli_linux_default,setup_nginx_linux_default    
+s3-asg1  
+1  
+testASGTemplate1  
+testASGName1  
+ami-060fe07d9a47b94c0  
+t3a.micro  
+sg-01bdf05f3eb7e4737  
+subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80
+existingKeyPairName  
+testASGLBName1  
+ALB  
+testASGLBTargetGroupName1  
+HTTP
+80  
+  
+ELB  
+1200  
+HTTP  
+80  
+/  
+1  
+2  
+1
+70.0  
+```  
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer `testASGLBName1`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In EC2 -> Load Balancer page select the load balancer `testASGLBName1`, copy DNS name (ex: http://testASGLBName1-1613799513.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page.
+
+Run `cleanup_aws_autoscaling_asg_infrastructure_default` task to tear down the above created ASG infrastructure when it is no longer needed, enter below values in sequence when prompted:  
+``` 
+testASGName1  
+testASGTemplate1  
+yes  
+yes   
+```  
+Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.  
+
+**Testing Cloud Map approach:**
+AWS IAM account with permissions `AmazonEC2FullAccess`, `AmazonS3FullAccess`, `AWSCloudMapFullAccess` and below inline permissions.  
+
+Visit AWS website (https://console.aws.amazon.com/console/home), create below inline policy named `CloudMap-Lambda-Deployment-Policy` for the IAM user used with CloudAdopt:  
+```  
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "AllowLambdaRoleCreation",
+			"Effect": "Allow",
+			"Action": [
+				"iam:CreateRole",
+				"iam:PutRolePolicy",
+				"iam:AttachRolePolicy",
+				"iam:DetachRolePolicy",
+				"iam:DeleteRolePolicy",
+				"iam:DeleteRole",
+				"iam:GetRole"
+			],
+			"Resource": "arn:aws:iam::*:role/*HealthMonitorRole"
+		},
+		{
+			"Sid": "AllowPassRoleToLambda",
+			"Effect": "Allow",
+			"Action": "iam:PassRole",
+			"Resource": "arn:aws:iam::*:role/*HealthMonitorRole",
+			"Condition": {
+				"StringEquals": {
+					"iam:PassedToService": "lambda.amazonaws.com"
+				}
+			}
+		},
+		{
+			"Sid": "AllowLambdaAndEventBridgeDeployment",
+			"Effect": "Allow",
+			"Action": [
+				"lambda:CreateFunction",
+				"lambda:UpdateFunctionCode",
+				"lambda:UpdateFunctionConfiguration",
+				"lambda:AddPermission",
+				"lambda:GetFunction",
+				"lambda:DeleteFunction",
+				"events:PutRule",
+				"events:PutTargets",
+				"events:RemoveTargets",
+				"events:DeleteRule"
+			],
+			"Resource": [
+				"arn:aws:lambda:*:*:function:*HealthMonitor",
+				"arn:aws:lambda:*:*:function:*CloudMap-Sync",
+				"arn:aws:events:*:*:rule/*HealthMonitor-Trigger"
+			]
+		}
+	]
+}    
+```  
 Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.
 
 Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
