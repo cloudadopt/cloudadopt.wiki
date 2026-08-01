@@ -74,7 +74,7 @@ s3-asg1
 1  
 testASGTemplate1  
 testASGName1  
-ami-060fe07d9a47b94c0  
+ami-001e7cc215773c7fb  
 t3a.micro  
 sg-01bdf05f3eb7e4737  
 subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80
@@ -185,7 +185,7 @@ s3-asg1
 2  
 testASGTemplate1  
 testASGName1  
-ami-060fe07d9a47b94c0  
+ami-001e7cc215773c7fb  
 t3a.micro  
 sg-01bdf05f3eb7e4737  
 subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80
