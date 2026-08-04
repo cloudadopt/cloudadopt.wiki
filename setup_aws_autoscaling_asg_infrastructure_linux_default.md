@@ -220,5 +220,120 @@ test-api
 YES     
 ```  
 
+Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.  
+
+# Testing Cloud Map Private DNS approach:
+AWS IAM account with permissions `AmazonEC2FullAccess`, `AmazonS3FullAccess`, `AWSCloudMapFullAccess` and below inline permissions.  
+
+Visit AWS website (https://console.aws.amazon.com/console/home), create below inline policy named `CloudMap-Lambda-Deployment-Policy` for the IAM user used with CloudAdopt:  
+```  
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "AllowLambdaRoleCreation",
+			"Effect": "Allow",
+			"Action": [
+				"iam:CreateRole",
+				"iam:PutRolePolicy",
+				"iam:AttachRolePolicy",
+				"iam:DetachRolePolicy",
+				"iam:DeleteRolePolicy",
+				"iam:DeleteRole",
+				"iam:GetRole"
+			],
+			"Resource": "arn:aws:iam::*:role/*HealthMonitorRole"
+		},
+		{
+			"Sid": "AllowPassRoleToLambda",
+			"Effect": "Allow",
+			"Action": "iam:PassRole",
+			"Resource": "arn:aws:iam::*:role/*HealthMonitorRole",
+			"Condition": {
+				"StringEquals": {
+					"iam:PassedToService": "lambda.amazonaws.com"
+				}
+			}
+		},
+		{
+			"Sid": "AllowLambdaAndEventBridgeDeployment",
+			"Effect": "Allow",
+			"Action": [
+				"lambda:CreateFunction",
+				"lambda:UpdateFunctionCode",
+				"lambda:UpdateFunctionConfiguration",
+				"lambda:AddPermission",
+				"lambda:GetFunction",
+				"lambda:DeleteFunction",
+				"events:PutRule",
+				"events:PutTargets",
+				"events:RemoveTargets",
+				"events:DeleteRule"
+			],
+			"Resource": [
+				"arn:aws:lambda:*:*:function:*HealthMonitor",
+				"arn:aws:lambda:*:*:function:*CloudMap-Sync",
+				"arn:aws:events:*:*:rule/*HealthMonitor-Trigger"
+			]
+		}
+	]
+}    
+```  
+Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.  
+Assume a key pair with name `testKeyPair' exists.
+
+Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
+In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
+Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted:  
+```     
+test-api  
+test.internal  
+HTTP  
+  
+CUSTOM  
+  
+  
+
+```
+Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
+```  
+setup_aws_cli_linux_default,setup_nginx_linux_default    
+s3-asg1  
+2  
+testASGTemplate1  
+testASGName1  
+ami-001e7cc215773c7fb  
+t3a.micro  
+sg-01bdf05f3eb7e4737  
+subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80
+testKeyPair
+test.internal    
+test-api  
+SERVICE
+1  
+http  
+80  
+/    
+1  
+2  
+1
+70.0  
+```  
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.internal` with a service `test-api`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.internal` -> 'test-api' service Discoverable by `API Calls Only` can be found. 2 lambda functions can be found under Lambda -> Functions, one is `testASGName1-SERVICE-CloudMap-Sync` another is `testASGName1-SERVICE-HealthMonitor`. Click on `testASGName1-SERVICE-HealthMonitor` and health statistics can watched by clicking on the Monitor tab.
+
+Run `cleanup_aws_autoscaling_asg_infrastructure_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted:  
+``` 
+testASGName1  
+testASGTemplate1  
+yes  
+yes   
+```  
+Run `cleanup_aws_cloudmap_linux_default` task to tear down Cloud Map namespace and service, enter below values in sequence when prompted:  
+``` 
+test.internal 
+test-api  
+YES     
+```  
+
 Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.
 
