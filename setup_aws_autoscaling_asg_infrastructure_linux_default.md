@@ -403,14 +403,14 @@ In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_def
 Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted:  
 ```     
 test-api  
-test.internal  
-DNS_PRIVATE  
+test.external  
+DNS_PUBLIC  
 vpc-03a2557a68f99cc4b  
 CUSTOM  
 
   
 ```  
-Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.internal` with a service `test-api`, a Route53 Hosted Zone `test.internal` of type `Private` can be found. 
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.external` with a service `test-api`, a Route53 Hosted Zone `test.external` of type `Public` can be found. 
 
 Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
 ```  
@@ -424,7 +424,7 @@ t3a.micro
 sg-01bdf05f3eb7e4737  
 subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80
 testKeyPair
-test.internal    
+test.external    
 test-api  
 SERVICE
 1  
@@ -436,7 +436,7 @@ http
 1
 70.0  
 ```  
-Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.internal` with a service `test-api`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.internal` -> 'test-api' service Discoverable by `API Calls and DNS Queries` can be found. 2 lambda functions can be found under Lambda -> Functions, one is `testASGName1-SERVICE-CloudMap-Sync` another is `testASGName1-SERVICE-HealthMonitor`. Click on `testASGName1-SERVICE-HealthMonitor` and health statistics can watched by clicking on the Monitor tab.
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.external` with a service `test-api`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.external` -> 'test-api' service Discoverable by `API Calls and DNS Queries` can be found. 2 lambda functions can be found under Lambda -> Functions, one is `testASGName1-SERVICE-CloudMap-Sync` another is `testASGName1-SERVICE-HealthMonitor`. Click on `testASGName1-SERVICE-HealthMonitor` and health statistics can watched by clicking on the Monitor tab.
 
 Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted:  
 ``` 
@@ -447,7 +447,7 @@ yes
 ```  
 Run `cleanup_aws_cloudmap_linux_default` task to tear down Cloud Map namespace and service, enter below values in sequence when prompted:  
 ``` 
-test.internal 
+test.external 
 test-api  
 YES     
 ```  
