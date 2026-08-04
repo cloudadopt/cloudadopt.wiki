@@ -63,8 +63,9 @@ Or, if you are using private subnets without a NAT Gateway, ensure your VPC has 
 Your Security Group allows inbound HTTPS (Port 443) from itself.
 
 # Testing Application Load balancer approach
-AWS IAM account with permissions AmazonEC2FullAccess, AmazonS3FullAccess, ElasticLoadBalancingFullAccess.
-Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.
+AWS IAM account with permissions AmazonEC2FullAccess, AmazonS3FullAccess, ElasticLoadBalancingFullAccess.  
+Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.  
+Assume a key pair with name `testKeyPair' exists.
 
 Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
 In Cloud -> VMs page select `UbuntuVM` then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
@@ -78,7 +79,7 @@ ami-001e7cc215773c7fb
 t3a.micro  
 sg-01bdf05f3eb7e4737  
 subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80
-existingKeyPairName  
+testKeyPair  
 testASGLBName1  
 ALB  
 testASGLBTargetGroupName1  
@@ -163,7 +164,8 @@ Visit AWS website (https://console.aws.amazon.com/console/home), create below in
 	]
 }    
 ```  
-Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.
+Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.  
+Assume a key pair with name `testKeyPair' exists.
 
 Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
 In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
@@ -189,7 +191,7 @@ ami-001e7cc215773c7fb
 t3a.micro  
 sg-01bdf05f3eb7e4737  
 subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80
-existingKeyPairName
+testKeyPair
 test.internal    
 test-api  
 SERVICE
