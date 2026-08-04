@@ -288,13 +288,14 @@ Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prom
 ```     
 test-api  
 test.internal  
-HTTP  
-  
+DNS_PRIVATE  
+vpc-03a2557a68f99cc4b  
 CUSTOM  
-  
-  
 
-```
+  
+```  
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.internal` with a service `test-api`, a Route53 Hosted Zone `test.internal` of type `Private` can be found. 
+
 Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
 ```  
 setup_aws_cli_linux_default,setup_nginx_linux_default    
