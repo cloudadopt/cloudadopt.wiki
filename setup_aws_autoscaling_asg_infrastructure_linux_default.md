@@ -405,10 +405,10 @@ Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prom
 test-api  
 test.external  
 DNS_PUBLIC  
-vpc-03a2557a68f99cc4b  
-CUSTOM  
-
   
+ROUTE53  
+HTTP  
+/  
 ```  
 Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.external` with a service `test-api`, a Route53 Hosted Zone `test.external` of type `Public` can be found. 
 
@@ -436,7 +436,11 @@ http
 1
 70.0  
 ```  
-Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.external` with a service `test-api`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.external` -> 'test-api' service Discoverable by `API Calls and DNS Queries` can be found. 2 lambda functions can be found under Lambda -> Functions, one is `testASGName1-SERVICE-CloudMap-Sync` another is `testASGName1-SERVICE-HealthMonitor`. Click on `testASGName1-SERVICE-HealthMonitor` and health statistics can watched by clicking on the Monitor tab.
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.external` with a service `test-api`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.external` -> 'test-api' service Discoverable by `API Calls and DNS Queries` can be found. 1 lambda function can be found under Lambda -> Functions, `testASGName1-SERVICE-CloudMap-Sync.  
+
+AWS Cloud Map -> Namespaces -> `test.external` -> 'test-api' -> Service instances section should display instances with Heath as `Healthy`.  
+
+`test-api.test.external` must be a real, registered domain name that you own. Point your domain registrar's Name Servers (NS) to the four Route 53 Name Servers listed in your hosted zone's NS record. Then `http://test-api.test.external` run it in browser, it will display 'Welcome to nginx!' web page.
 
 Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted:  
 ``` 
