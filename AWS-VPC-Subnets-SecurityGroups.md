@@ -27,6 +27,8 @@ Click on `Create New VPC` button and enter below values in sequence when prompte
 click on Yes button
 0.0.0.0/0 
 ```  
+VPC creation automatically creates a default Security Group which allows inbound traffic from the same Security Group and allows all outbound traffic.
+
 Click on `Create New Subnet` button and enter below values in sequence when prompted. If VPC got created in region `ap-south-1` then enter one of the availability zones under that region for the respective input prompt, for example availability zone as `ap-south-1a`. If public IP not required for resources launched in this subnet then click on `No` button for the respective input prompt: 
 ```  
 172.34.32.0/20
