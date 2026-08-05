@@ -322,6 +322,14 @@ http
 ```  
 Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.internal` with a service `test-api`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.internal` -> 'test-api' service Discoverable by `API Calls and DNS Queries` can be found. 2 lambda functions can be found under Lambda -> Functions, one is `testASGName1-SERVICE-CloudMap-Sync` another is `testASGName1-SERVICE-HealthMonitor`. Click on `testASGName1-SERVICE-HealthMonitor` and health statistics can watched by clicking on the Monitor tab.
 
+AWS Cloud Map -> Namespaces -> `test.internal` -> 'test-api' -> Service instances section should display instances with Heath as `Healthy`.  
+
+`test-api.test.internal` resolves to ASG instances in AWS environment. 
+Run `execute_command_default` task and enter below value when prompted, this will show the IP addresses of instances being resolved:
+``` 
+nslookup test-api.test.internal 
+```  
+
 Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted:  
 ``` 
 testASGName1  
