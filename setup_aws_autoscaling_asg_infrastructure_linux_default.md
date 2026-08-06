@@ -64,10 +64,15 @@ Your Security Group allows inbound HTTPS (Port 443) from itself.
 
 # Testing Application Load balancer approach
 AWS IAM account with permissions AmazonEC2FullAccess, AmazonS3FullAccess, ElasticLoadBalancingFullAccess.  
-Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.  
+
+Create a VPC with 2 Subnets and 2 Security Groups following instructions at https://github.com/cloudadopt/cloudadopt/wiki/AWS-VPC-Subnets-SecurityGroups   
+Assume a VPC `vpc-06920989089c84354` with subnets `subnet-04b414a04610f791e`,`subnet-06a1243fa3733ea58` exists.
+Assume security group ID  `sg-0f73a9e20a545d9d1` with name `test sg3` allowing incoming traffic on port 8082 and allowing all outbound traffic exists.  
+Assume security group ID  `sg-0856fd7d00291d23c` with name `test sg1` allowing incoming traffic on port 80 and allowing all outbound traffic exists. 
 Assume a key pair with name `testKeyPair' exists.
 
-Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-06920989089c84354`, subnet `subnet-04b414a04610f791e` and security group ID  `sg-0f73a9e20a545d9d1`.  
+
 In Cloud -> VMs page select `UbuntuVM` then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
 ```  
 setup_aws_cli_linux_default,setup_nginx_linux_default    
@@ -77,8 +82,8 @@ testASGTemplate1
 testASGName1  
 ami-001e7cc215773c7fb  
 t3a.micro  
-sg-01bdf05f3eb7e4737  
-subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80
+sg-0856fd7d00291d23c  
+subnet-04b414a04610f791e,subnet-06a1243fa3733ea58
 testKeyPair  
 testASGLBName1  
 ALB  
