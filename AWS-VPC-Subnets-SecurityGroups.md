@@ -51,8 +51,8 @@ In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provi
 Select a VPC under `Select a VPC` drop down.  
 Click on `Create New Security Group` button and enter below values in sequence when prompted:  
 ``` 
-test sg1  
-test sg1 desc  
+test sg3  
+test sg3 desc  
 inbound  
 tcp    
 8082  
@@ -62,7 +62,7 @@ tcp
 Click on OK button
 Click Yes button when confirmation asked 
 ```  
-visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select the above created `test sg1` Security Group, check the `Inbound rules` and `Outbound rules` tabs.
+visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select the above created `test sg3` Security Group, check the `Inbound rules` and `Outbound rules` tabs.
 
 ## Allow inbound traffic on port 80 from everywhere, all inbound traffic from same subnet and outbound to all destinations  
 In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provider` drop down.  
@@ -88,3 +88,23 @@ Click on OK button
 Click Yes button when confirmation asked 
 ```  
 visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select the above created `test sg2` Security Group, check the `Inbound rules` and `Outbound rules` tabs.
+
+## Allow inbound traffic on port 80, outbound to all destinations
+In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provider` drop down.  
+Select a VPC under `Select a VPC` drop down.  
+Click on `Create New Security Group` button and enter below values in sequence when prompted:  
+``` 
+test sg1  
+test sg1 desc  
+inbound  
+tcp    
+80  
+80  
+  
+  
+Click on OK button
+Click Yes button when confirmation asked 
+```  
+visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select the above created `test sg1` Security Group, check the `Inbound rules` and `Outbound rules` tabs.
+
+
