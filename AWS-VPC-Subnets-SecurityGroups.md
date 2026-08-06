@@ -17,7 +17,7 @@ For default VPC, there will be a default Route table with a route to default IGW
 
 AWS console -> vpcs -> select a vpc -> resource map tab shows links between Subnets - Route table - Gateway. Links will not be present if they are not mapped to each other.
 
-Every VPC has one default Security Group. It allows all types of inbound and outbound traffic.  
+Every VPC has one default Security Group. It allows all types of inbound traffic from the same Security Group only and allows all outbound traffic. 
 
 # Create a VPC with Internet access and Subnets    
 In CloudAdopt Cloud -> Create VM page, select AWS in the Select a Cloud Provider drop down.  
@@ -27,7 +27,7 @@ Click on `Create New VPC` button and enter below values in sequence when prompte
 click on Yes button
 0.0.0.0/0 
 ```  
-VPC creation automatically creates a default Security Group which allows inbound traffic from the same Security Group and allows all outbound traffic.
+VPC creation automatically creates a default Security Group which allows inbound traffic from the same Security Group only and allows all outbound traffic.
 
 Click on `Create New Subnet` button and enter below values in sequence when prompted. If VPC got created in region `ap-south-1` (find the region configured in CloudAdopt Cloud Config -> AWS Config page)  then enter one of the availability zones under that region for the respective input prompt, for example availability zone as `ap-south-1a`. If public IP not required for resources launched in this subnet then click on `No` button for the respective input prompt: 
 ```  
