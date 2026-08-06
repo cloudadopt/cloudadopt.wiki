@@ -19,7 +19,7 @@ AWS console -> vpcs -> select a vpc -> resource map tab shows links between Subn
 
 Every VPC has one default Security Group. It allows all types of inbound traffic from the same Security Group only and allows all outbound traffic. 
 
-# Create a VPC with Internet access and a Subnet    
+# Create a VPC with Internet access and 2 Subnets    
 In CloudAdopt Cloud -> Create VM page, select AWS in the Select a Cloud Provider drop down.  
 Click on `Create New VPC` button and enter below values in sequence when prompted:  
 ``` 
@@ -33,6 +33,12 @@ Click on `Create New Subnet` button and enter below values in sequence when prom
 ```  
 172.34.32.0/20
 ap-south-1a
+click on Yes button
+```  
+Click on `Create New Subnet` button and enter below values in sequence when prompted. If VPC got created in region `ap-south-1` (find the region configured in CloudAdopt Cloud Config -> AWS Config page)  then enter one of the availability zones under that region for the respective input prompt, for example availability zone as `ap-south-1b`. If public IP not required for resources launched in this subnet then click on `No` button for the respective input prompt: 
+```  
+172.34.16.0/20
+ap-south-1b
 click on Yes button
 ```  
 # Create a Security Group, allow inbound traffic on port 8082, outbound to all destinations
