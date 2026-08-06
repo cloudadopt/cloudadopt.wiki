@@ -19,7 +19,7 @@ AWS console -> vpcs -> select a vpc -> resource map tab shows links between Subn
 
 Every VPC has one default Security Group. It allows all types of inbound traffic from the same Security Group only and allows all outbound traffic. 
 
-# Create a VPC with Internet access and Subnets    
+# Create a VPC with Internet access and a Subnet    
 In CloudAdopt Cloud -> Create VM page, select AWS in the Select a Cloud Provider drop down.  
 Click on `Create New VPC` button and enter below values in sequence when prompted:  
 ``` 
@@ -40,7 +40,8 @@ CloudAdopt allows user to define custom rules for inbound and outbound traffic o
 
 During Security Group creation through CloudAdopt, if no custom traffic rules added, default rules (allow inbound from the same security group only and permit all outbound traffic) get applied. To add custom inbound/outbound rules, User must explicitly specify 'inbound'/'outbound', if any other fields are left empty by default All is assumed. If configuring a single port, enter the same port number for both the 'Start of Port Range' and 'End of Port Range.' For inbound rules, the CIDR block defines the source IP range; for outbound rules, it defines the destination IP range. For inbound/outbound rules when all protocols are allowed then all ports are automatically allowed, if specific port has to be allowed then explicitly specify the protocol.
 
-In CloudAdopt Cloud -> Create VM page, select AWS in the Select a Cloud Provider drop down.  
+In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provider` drop down.  
+Select a VPC under 'Select a VPC` drop down.  
 Click on `Create New Security Group` button and enter below values in sequence when prompted:  
 ``` 
 test sg1  
@@ -54,3 +55,28 @@ tcp
 Click on OK button
 Click Yes button when confirmation asked 
 ```  
+
+# Create a Security Group, allow inbound traffic on port 80 from everywhere, all inbound traffic from same subnet and outbound to all destinations  
+In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provider` drop down.  
+Select a VPC under 'Select a VPC` drop down.  
+Click on `Create New Security Group` button and enter below values in sequence when prompted:  
+``` 
+test sg2  
+test sg2 desc  
+inbound  
+tcp    
+80  
+80  
+  
+  
+Click on Add button  
+inbound  
+tcp    
+443    
+443    
+SAME_SG  
+ 
+Click on OK button
+Click Yes button when confirmation asked 
+```  
+
