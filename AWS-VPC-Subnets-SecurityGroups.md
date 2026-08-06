@@ -41,11 +41,12 @@ Click on `Create New Subnet` button and enter below values in sequence when prom
 ap-south-1b
 click on Yes button
 ```  
-# Create a Security Group, allow inbound traffic on port 8082, outbound to all destinations
+# Create a Security Group  
 CloudAdopt allows user to define custom rules for inbound and outbound traffic only while creating a new Security Group. To modify rules for an existing Security Group, visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select a Security Group to be edited -> Select `Inbound rules`/`Outbound rules` tab -> Click on `Edit Inbound rules`/`Edit Outbound rules` button -> Add, delete or change the rules as per the requirement and finally click on `Save rules` button.
 
 During Security Group creation through CloudAdopt, if no custom traffic rules added, default rules (allow inbound from the same security group only and permit all outbound traffic) get applied. To add custom inbound/outbound rules, User must explicitly specify 'inbound'/'outbound', if any other fields are left empty by default All is assumed. If configuring a single port, enter the same port number for both the 'Start of Port Range' and 'End of Port Range.' For inbound rules, the CIDR block defines the source IP range; for outbound rules, it defines the destination IP range. For inbound/outbound rules when all protocols are allowed then all ports are automatically allowed, if specific port has to be allowed then explicitly specify the protocol.
 
+## Allow inbound traffic on port 8082, outbound to all destinations
 In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provider` drop down.  
 Select a VPC under `Select a VPC` drop down.  
 Click on `Create New Security Group` button and enter below values in sequence when prompted:  
@@ -63,7 +64,7 @@ Click Yes button when confirmation asked
 ```  
 visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select the above created `test sg1` Security Group, check the `Inbound rules` and `Outbound rules` tabs.
 
-# Create a Security Group, allow inbound traffic on port 80 from everywhere, all inbound traffic from same subnet and outbound to all destinations  
+## Allow inbound traffic on port 80 from everywhere, all inbound traffic from same subnet and outbound to all destinations  
 In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provider` drop down.  
 Select a VPC under `Select a VPC` drop down.  
 Click on `Create New Security Group` button and enter below values in sequence when prompted:  
