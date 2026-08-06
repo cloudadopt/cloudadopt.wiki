@@ -61,7 +61,7 @@ tcp
 Click on OK button
 Click Yes button when confirmation asked 
 ```  
-visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select the above created Security Group, check the `Inbound rules` and `Outbound rules` tabs.
+visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select the above created `test sg1` Security Group, check the `Inbound rules` and `Outbound rules` tabs.
 
 # Create a Security Group, allow inbound traffic on port 80 from everywhere, all inbound traffic from same subnet and outbound to all destinations  
 In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provider` drop down.  
@@ -86,4 +86,4 @@ SAME_SG
 Click on OK button
 Click Yes button when confirmation asked 
 ```  
-visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select the above created Security Group, check the `Inbound rules` and `Outbound rules` tabs.
+visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select the above created `test sg2` Security Group, check the `Inbound rules` and `Outbound rules` tabs.
