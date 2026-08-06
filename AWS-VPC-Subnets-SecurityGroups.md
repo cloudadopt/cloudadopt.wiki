@@ -35,6 +35,22 @@ Click on `Create New Subnet` button and enter below values in sequence when prom
 ap-south-1a
 click on Yes button
 ```  
- 
+# Create a Security Group, allow inbound traffic on port 8082, outbound to all destinations
+CloudAdopt allows user to define custom rules for inbound and outbound traffic only while creating a new Security Group. To modify rules for an existing Security Group, visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> Select a Security Group to be edited -> Select `Inbound rules`/`Outbound rules` tab -> Click on `Edit Inbound rules`/`Edit Outbound rules` button -> Add, delete or change the rules as per the requirement and finally click on `Save rules` button.
 
+During Security Group creation through CloudAdopt, if no custom traffic rules added, default rules (allow inbound from the same security group only and permit all outbound traffic) get applied. To add custom inbound/outbound rules, User must explicitly specify 'inbound'/'outbound', if any other fields are left empty by default All is assumed. If configuring a single port, enter the same port number for both the 'Start of Port Range' and 'End of Port Range.' For inbound rules, the CIDR block defines the source IP range; for outbound rules, it defines the destination IP range.
 
+In CloudAdopt Cloud -> Create VM page, select AWS in the Select a Cloud Provider drop down.  
+Click on `Create New Security Group` button and enter below values in sequence when prompted:  
+``` 
+test sg1  
+test sg1 desc  
+inbound  
+  
+8082  
+8082  
+  
+  
+Click on OK button
+Click Yes button when confirmation asked 
+```  
