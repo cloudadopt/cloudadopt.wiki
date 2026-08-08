@@ -49,7 +49,7 @@ Click on `Create New VPC` button and enter below values in sequence when prompte
 172.35.0.0/16
 click on the Yes button
 0.0.0.0/0 
-click on the No button  
+click on the Yes button  
 ```  
 VPC creation automatically creates a default Security Group which allows inbound traffic from the same Security Group only and allows all outbound traffic.
 
