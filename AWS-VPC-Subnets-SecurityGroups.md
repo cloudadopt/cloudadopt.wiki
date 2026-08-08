@@ -24,8 +24,9 @@ In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provi
 Click on `Create New VPC` button and enter below values in sequence when prompted:  
 ``` 
 172.34.0.0/16
-click on Yes button
+click on the Yes button
 0.0.0.0/0 
+click on the No button
 ```  
 VPC creation automatically creates a default Security Group which allows inbound traffic from the same Security Group only and allows all outbound traffic.
 
@@ -41,6 +42,29 @@ Click on `Create New Subnet` button and enter below values in sequence when prom
 ap-south-1b
 click on Yes button
 ```  
+# Create a VPC with Internet access, DNS hostnames enabled and 2 Subnets    
+In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provider` drop down.  
+Click on `Create New VPC` button and enter below values in sequence when prompted:  
+``` 
+172.34.0.0/16
+click on the Yes button
+0.0.0.0/0 
+click on the No button  
+```  
+VPC creation automatically creates a default Security Group which allows inbound traffic from the same Security Group only and allows all outbound traffic.
+
+Click on `Create New Subnet` button and enter below values in sequence when prompted. If VPC got created in region `ap-south-1` (find the region configured in CloudAdopt Cloud Config -> AWS Config page)  then enter one of the availability zones under that region for the respective input prompt, for example availability zone as `ap-south-1a`. If public IP not required for resources launched in this subnet then click on `No` button for the respective input prompt: 
+```  
+172.34.32.0/20
+ap-south-1a
+click on Yes button
+```  
+Click on `Create New Subnet` button and enter below values in sequence when prompted. If VPC got created in region `ap-south-1` (find the region configured in CloudAdopt Cloud Config -> AWS Config page)  then enter one of the availability zones under that region for the respective input prompt, for example availability zone as `ap-south-1b`. If public IP not required for resources launched in this subnet then click on `No` button for the respective input prompt: 
+```  
+172.34.16.0/20
+ap-south-1b
+click on Yes button
+``` 
 # Create a Security Group  
 CloudAdopt allows user to define custom rules for inbound and outbound traffic only while creating a new Security Group. To modify rules for an existing Security Group, visit AWS website (https://console.aws.amazon.com/console/home), EC2 -> Security Groups -> select a Security Group to be edited -> Select `Inbound rules`/`Outbound rules` tab -> Click on `Edit Inbound rules`/`Edit Outbound rules` button -> Add, delete or change the rules as per the requirement and finally click on `Save rules` button.
 
