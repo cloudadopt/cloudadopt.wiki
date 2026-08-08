@@ -46,7 +46,7 @@ click on Yes button
 In CloudAdopt Cloud -> Create VM page, select `AWS` in the `Select a Cloud Provider` drop down.  
 Click on `Create New VPC` button and enter below values in sequence when prompted:  
 ``` 
-172.34.0.0/16
+172.35.0.0/16
 click on the Yes button
 0.0.0.0/0 
 click on the No button  
@@ -55,13 +55,13 @@ VPC creation automatically creates a default Security Group which allows inbound
 
 Click on `Create New Subnet` button and enter below values in sequence when prompted. If VPC got created in region `ap-south-1` (find the region configured in CloudAdopt Cloud Config -> AWS Config page)  then enter one of the availability zones under that region for the respective input prompt, for example availability zone as `ap-south-1a`. If public IP not required for resources launched in this subnet then click on `No` button for the respective input prompt: 
 ```  
-172.34.32.0/20
+172.35.32.0/20
 ap-south-1a
 click on Yes button
 ```  
 Click on `Create New Subnet` button and enter below values in sequence when prompted. If VPC got created in region `ap-south-1` (find the region configured in CloudAdopt Cloud Config -> AWS Config page)  then enter one of the availability zones under that region for the respective input prompt, for example availability zone as `ap-south-1b`. If public IP not required for resources launched in this subnet then click on `No` button for the respective input prompt: 
 ```  
-172.34.16.0/20
+172.35.16.0/20
 ap-south-1b
 click on Yes button
 ``` 
