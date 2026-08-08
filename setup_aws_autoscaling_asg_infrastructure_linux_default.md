@@ -290,17 +290,22 @@ Visit AWS website (https://console.aws.amazon.com/console/home), create below in
 	]
 }    
 ```  
-Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.  
+Create a VPC with 2 Subnets and 2 Security Groups following instructions at https://github.com/cloudadopt/cloudadopt/wiki/AWS-VPC-Subnets-SecurityGroups   
+* Assume a VPC `vpc-0d038be0a605d38c2` with subnets `subnet-06b5211a1a82fc0f3`,`subnet-06df98bdcc0e93890` exists.  
+* Assume security group ID  `sg-04318e691ce33fdc2` with name `test sg3` allowing incoming traffic on port 8082 and allowing all outbound traffic exists.  
+* Assume security group ID  `sg-04860980c81d9d25a` with name `test sg2` allowing incoming traffic on port 80, allowing incoming traffic on port 443 from the same Security Group and allowing all outbound traffic exists.   
+
 Assume a key pair with name `testKeyPair' exists.
 
-Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2`.  
+  
 In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
 Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted:  
 ```     
 test-api  
 test.internal  
 DNS_PRIVATE  
-vpc-03a2557a68f99cc4b  
+vpc-0d038be0a605d38c2  
 CUSTOM  
 
   
@@ -316,8 +321,8 @@ testASGTemplate1
 testASGName1  
 ami-001e7cc215773c7fb  
 t3a.micro  
-sg-01bdf05f3eb7e4737  
-subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80
+sg-04860980c81d9d25a  
+subnet-06b5211a1a82fc0f3,subnet-06df98bdcc0e93890
 testKeyPair
 test.internal    
 test-api  
@@ -414,10 +419,15 @@ Visit AWS website (https://console.aws.amazon.com/console/home), create below in
 	]
 }    
 ```  
-Assume a VPC `vpc-03a2557a68f99cc4b` with subnets `subnet-0130397c218b87fd4`,`subnet-01f8c2fda8ba10b80` and security group `sg-01bdf05f3eb7e4737` exists.  
+Create a VPC with 2 Subnets and 2 Security Groups following instructions at https://github.com/cloudadopt/cloudadopt/wiki/AWS-VPC-Subnets-SecurityGroups   
+* Assume a VPC `vpc-0d038be0a605d38c2` with subnets `subnet-06b5211a1a82fc0f3`,`subnet-06df98bdcc0e93890` exists.  
+* Assume security group ID  `sg-04318e691ce33fdc2` with name `test sg3` allowing incoming traffic on port 8082 and allowing all outbound traffic exists.  
+* Assume security group ID  `sg-04860980c81d9d25a` with name `test sg2` allowing incoming traffic on port 80, allowing incoming traffic on port 443 from the same Security Group and allowing all outbound traffic exists.   
+
 Assume a key pair with name `testKeyPair' exists.
 
-Assume a ubuntu-noble-24.04 vm launched with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`.  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2`.  
+  
 In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
 Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted:  
 ```     
@@ -440,8 +450,8 @@ testASGTemplate1
 testASGName1  
 ami-001e7cc215773c7fb  
 t3a.micro  
-sg-01bdf05f3eb7e4737  
-subnet-0130397c218b87fd4,subnet-01f8c2fda8ba10b80
+sg-04860980c81d9d25a  
+subnet-06b5211a1a82fc0f3,subnet-06df98bdcc0e93890
 testKeyPair
 test.external    
 test-api  
