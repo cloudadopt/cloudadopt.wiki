@@ -180,7 +180,7 @@ Assume a key pair with name `testKeyPair' exists.
 Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2`(In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
   
 In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
-Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
+Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_cloudmap_windows_default`):  
 ```     
 test-api  
 test.internal  
@@ -191,7 +191,7 @@ CUSTOM
   
 
 ```
-Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
+Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted (In case of Windows, execute task `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ```  
 setup_aws_cli_linux_default,setup_nginx_linux_default    
 s3-asg1  
@@ -300,7 +300,7 @@ Assume a key pair with name `testKeyPair' exists.
 Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2` (In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
   
 In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
-Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
+Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_cloudmap_windows_default`):  
 ```     
 test-api  
 test.internal  
@@ -312,7 +312,7 @@ CUSTOM
 ```  
 Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.internal` with a service `test-api`, a Route53 Hosted Zone `test.internal` of type `Private` can be found. 
 
-Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
+Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted (In case of Windows, execute task `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ```  
 setup_aws_cli_linux_default,setup_nginx_linux_default    
 s3-asg1  
@@ -428,7 +428,7 @@ Assume a key pair with name `testKeyPair' exists.
 
 Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2` (In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
   
-In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
+In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_cloudmap_windows_default`):  
 ```     
 test-api  
 test.external  
@@ -440,7 +440,7 @@ HTTP
 ```  
 Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.external` with a service `test-api`, a Route53 Hosted Zone `test.external` of type `Public` can be found. 
 
-Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
+Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted (In case of Windows, execute task `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ```  
 setup_aws_cli_linux_default,setup_nginx_linux_default    
 s3-asg1  
