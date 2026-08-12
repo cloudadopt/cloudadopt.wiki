@@ -72,9 +72,9 @@ Create a VPC with 2 Subnets and 2 Security Groups following instructions at http
 
 Assume a key pair with name `testKeyPair' exists.  
 
-Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0b8d62abecef91e69`, subnet `subnet-01b675fb200189290` and security group ID  `sg-069a4b7fe6940e327`.  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0b8d62abecef91e69`, subnet `subnet-01b675fb200189290` and security group ID  `sg-069a4b7fe6940e327`(In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
 
-In Cloud -> VMs page select `UbuntuVM` then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted:  
+In Cloud -> VMs page select `UbuntuVM` then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ```  
 setup_aws_cli_linux_default,setup_nginx_linux_default    
 s3-asg1  
@@ -104,7 +104,7 @@ HTTP
 ```  
 Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer `testASGLBName1`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In EC2 -> Load Balancer page select the load balancer `testASGLBName1`, copy DNS name (ex: http://testASGLBName1-1613799513.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page.
 
-Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure when it is no longer needed, enter below values in sequence when prompted:  
+Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure when it is no longer needed, enter below values in sequence when prompted (In case of Windows OS, run `cleanup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ``` 
 testASGName1  
 testASGTemplate1  
@@ -177,10 +177,10 @@ Create a VPC with 2 Subnets and 2 Security Groups following instructions at http
 
 Assume a key pair with name `testKeyPair' exists.
 
-Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2`.  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2`(In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
   
 In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
-Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted:  
+Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ```     
 test-api  
 test.internal  
@@ -217,14 +217,14 @@ http
 ```  
 Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.internal` with a service `test-api`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.internal` -> 'test-api' service Discoverable by `API Calls Only` can be found. 2 lambda functions can be found under Lambda -> Functions, one is `testASGName1-SERVICE-CloudMap-Sync` another is `testASGName1-SERVICE-HealthMonitor`. Click on `testASGName1-SERVICE-HealthMonitor` and health statistics can watched by clicking on the Monitor tab.
 
-Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted:  
+Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted (In case of Windows OS, run `cleanup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ``` 
 testASGName1  
 testASGTemplate1  
 yes  
 yes   
 ```  
-Run `cleanup_aws_cloudmap_linux_default` task to tear down Cloud Map namespace and service, enter below values in sequence when prompted:  
+Run `cleanup_aws_cloudmap_linux_default` task to tear down Cloud Map namespace and service, enter below values in sequence when prompted (In case of Windows OS, run `cleanup_aws_cloudmap_windows_default`):  
 ``` 
 test.internal 
 test-api  
@@ -297,10 +297,10 @@ Create a VPC with 2 Subnets and 2 Security Groups following instructions at http
 
 Assume a key pair with name `testKeyPair' exists.
 
-Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2`.  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2` (In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
   
 In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
-Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted:  
+Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ```     
 test-api  
 test.internal  
@@ -346,14 +346,14 @@ Run `execute_command_default` task and enter below value when prompted, this wil
 nslookup test-api.test.internal 
 ```  
 
-Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted:  
+Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted (In case of Windows OS, run `cleanup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ``` 
 testASGName1  
 testASGTemplate1  
 yes  
 yes   
 ```  
-Run `cleanup_aws_cloudmap_linux_default` task to tear down Cloud Map namespace and service, enter below values in sequence when prompted:  
+Run `cleanup_aws_cloudmap_linux_default` task to tear down Cloud Map namespace and service, enter below values in sequence when prompted (In case of Windows OS, run `cleanup_aws_cloudmap_windows_default`):  
 ``` 
 test.internal 
 test-api  
@@ -426,10 +426,9 @@ Create a VPC with 2 Subnets and 2 Security Groups following instructions at http
 
 Assume a key pair with name `testKeyPair' exists.
 
-Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2`.  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2` (In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
   
-In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
-Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted:  
+In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ```     
 test-api  
 test.external  
@@ -471,14 +470,14 @@ AWS Cloud Map -> Namespaces -> `test.external` -> 'test-api' -> Service instance
 
 `test-api.test.external` must be a real, registered domain name that you own. Point your domain registrar's Name Servers (NS) to the four Route 53 Name Servers listed in your hosted zone's NS record. Then `http://test-api.test.external` run it in browser, it will display 'Welcome to nginx!' web page.
 
-Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted:  
+Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure and lambda functions when it is no longer needed, enter below values in sequence when prompted (In case of Windows OS, run `cleanup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ``` 
 testASGName1  
 testASGTemplate1  
 yes  
 yes   
 ```  
-Run `cleanup_aws_cloudmap_linux_default` task to tear down Cloud Map namespace and service, enter below values in sequence when prompted:  
+Run `cleanup_aws_cloudmap_linux_default` task to tear down Cloud Map namespace and service, enter below values in sequence when prompted (In case of Windows OS, run `cleanup_aws_cloudmap_windows_default`):  
 ``` 
 test.external 
 test-api  
