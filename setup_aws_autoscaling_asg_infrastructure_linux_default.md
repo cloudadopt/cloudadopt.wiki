@@ -339,10 +339,10 @@ http
 Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.internal` with a service `test-api`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.internal` -> 'test-api' service Discoverable by `API Calls and DNS Queries` can be found. 2 lambda functions can be found under Lambda -> Functions, one is `testASGName1-SERVICE-CloudMap-Sync` another is `testASGName1-SERVICE-HealthMonitor`. Click on `testASGName1-SERVICE-HealthMonitor` and health statistics can watched by clicking on the Monitor tab.
 
 AWS Cloud Map -> Namespaces -> `test.internal` -> 'test-api' -> Service instances section should display instances with Heath as `Healthy`. 
-Route 53 -> Hosted zones -> `test.internal` should display type as `Private` -> `test.internal` page `Records` tab should display A records for ASG launched EC2 instances 
+Route 53 -> Hosted zones -> `test.internal` should display type as `Private` -> `test.internal` page `Records` tab should display A records for ASG launched EC2 instances (Note: It might take some time for ASG launched EC2 instances to display under Hosted zone, wait for a while if instances not showing up) 
 
 `test-api.test.internal` resolves to ASG instances in AWS environment. 
-Run `execute_command_default` task and enter below value when prompted, this will show the IP addresses of instances being resolved:
+Run `execute_command_default` task and enter below value when prompted, this will show the IP addresses of instances being resolved (Note: It might take some time for ASG launched EC2 instances to display under Hosted zone, wait for a while if instances not showing up) :
 ``` 
 nslookup test-api.test.internal 
 ```  
@@ -468,7 +468,7 @@ http
 Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a CloudMap namespace `test.external` with a service `test-api`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In AWS Cloud Map -> Namespaces -> `test.external` -> 'test-api' service Discoverable by `API Calls and DNS Queries` can be found. 1 lambda function can be found under Lambda -> Functions, `testASGName1-SERVICE-CloudMap-Sync.  
 
 AWS Cloud Map -> Namespaces -> `test.external` -> 'test-api' -> Service instances section should display instances with Heath as `Healthy`.
-Route 53 -> Hosted zones -> `test.external` should display type as `Public` -> `test.external` page `Records` tab should display A records for ASG launched EC2 instances
+Route 53 -> Hosted zones -> `test.external` should display type as `Public` -> `test.external` page `Records` tab should display A records for ASG launched EC2 instances (Note: It might take some time for ASG launched EC2 instances to display under Hosted zone, wait for a while if instances not showing up) 
 
 `test-api.test.external` must be a real, registered domain name that you own. Point your domain registrar's Name Servers (NS) to the four Route 53 Name Servers listed in your hosted zone's NS record. Then `http://test-api.test.external` run it in browser, it will display 'Welcome to nginx!' web page.
 
