@@ -102,7 +102,11 @@ HTTP
 1
 70.0  
 ```  
-Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer `testASGLBName1`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM. In EC2 -> Load Balancer page select the load balancer `testASGLBName1`, copy DNS name (ex: http://testASGLBName1-1613799513.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page.
+Upon successful execution, in AWS website (https://console.aws.amazon.com/console/home) a Load Balancer `testASGLBName1`, an ASG `testASGName1` running 1 Nginx VM can be found. In EC2 -> Auto Scaling groups page, click on `testASGName1` -> `testASGName1` page Instance management tab shows the running VM.   
+
+In EC2 -> Load Balancer page select the load balancer `testASGLBName1`, copy DNS name (ex: http://testASGLBName1-1613799513.ap-south-1.elb.amazonaws.com/) and run it in browser it will display 'Welcome to nginx!' web page (Note: It might take some time for `testASGLBName1` status to change from `Provisioning` to `Active`, wait for a while untill status changes to `Active`).
+
+In EC2 -> Load Balancer page select the load balancer `testASGLBName1`, Resource map tab shows which ASG launched instances are healthy with green healthy tick.
 
 Run `cleanup_aws_autoscaling_asg_infrastructure_linux_default` task to tear down the above created ASG infrastructure when it is no longer needed, enter below values in sequence when prompted (In case of Windows OS, run `cleanup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ``` 
