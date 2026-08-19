@@ -72,7 +72,7 @@ Create a VPC with 2 Subnets and 2 Security Groups following instructions at http
 
 Assume a key pair with name `testKeyPair' exists.  
 
-Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0b8d62abecef91e69`, subnet `subnet-01b675fb200189290` and security group ID  `sg-069a4b7fe6940e327`(In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0b8d62abecef91e69`, subnet `subnet-01b675fb200189290` and security group ID  `sg-069a4b7fe6940e327`(In case of Windows OS, assume Windows_Server-2025-English-Full-Base vm running with AMI `ami-017bc606d6a02cb3a` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
 
 In Cloud -> VMs page select `UbuntuVM` then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_autoscaling_asg_infrastructure_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_autoscaling_asg_infrastructure_windows_default`):  
 ```  
@@ -181,7 +181,7 @@ Create a VPC with 2 Subnets and 2 Security Groups following instructions at http
 
 Assume a key pair with name `testKeyPair' exists.
 
-Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2`(In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2`(In case of Windows OS, assume Windows_Server-2025-English-Full-Base vm running with AMI `ami-017bc606d6a02cb3a` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
   
 In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
 Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_cloudmap_windows_default`):  
@@ -301,7 +301,7 @@ Create a VPC with 2 Subnets and 2 Security Groups following instructions at http
 
 Assume a key pair with name `testKeyPair' exists.
 
-Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2` (In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2` (In case of Windows OS, assume Windows_Server-2025-English-Full-Base vm running with AMI `ami-017bc606d6a02cb3a` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
   
 In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. 
 Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_cloudmap_windows_default`):  
@@ -431,7 +431,7 @@ Create a VPC with 2 Subnets and 2 Security Groups following instructions at http
 
 Assume a key pair with name `testKeyPair' exists.
 
-Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2` (In case of Windows OS, assume Windows_server-2025 vm running with AMI `ami-0c90481b113dc7b5c` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
+Assume a ubuntu-noble-24.04 vm running with AMI `ami-001e7cc215773c7fb` named `UbuntuVM`, instance type `t3a.micro`, VPC `vpc-0d038be0a605d38c2`, subnet `subnet-06b5211a1a82fc0f3` and security group ID  `sg-04318e691ce33fdc2` (In case of Windows OS, assume Windows_Server-2025-English-Full-Base vm running with AMI `ami-017bc606d6a02cb3a` named `WindowsVM`, instance type `t3a.small`, other details remain same).  
   
 In Cloud -> VMs page select UbuntuVM then execute tasks `setup_aws_cli_linux_default`, `setup_jq_json_processor_linux_default`. Run `setup_aws_cloudmap_linux_default`, enter below values in sequence when prompted (In case of Windows, In Cloud -> VMs page select `WindowsVM` execute task `setup_aws_cli_windows_default`, later run `setup_aws_cloudmap_windows_default`):  
 ```     
