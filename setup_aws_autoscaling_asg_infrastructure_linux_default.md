@@ -490,4 +490,10 @@ test-api
 YES     
 ```  
 
-Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.
+Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.  
+
+# Troubleshooting
+If ASG continuously kept launching new VMs and deleting old VMs, it means on ASG launched VMs bootstrap scripts or tasks did not run well leading to the failure of health checks,. For troublehsooting first stop the load balanceer/lambda healthchecks so that already launched VMs won't get deleted then login to the VM and analyze the logs at the paths shown below
+## UbuntuVM  
+## WindowsVM  
+C:\Windows\system32\config\systemprofile\AppData\Local\Temp\EC2Launch837176753
