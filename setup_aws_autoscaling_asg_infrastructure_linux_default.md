@@ -49,7 +49,7 @@ Cloud Map builds the final DNS name by combining the Service Name and the Namesp
 
 When you create a namespace, you get to define the root domain name.
 * Private DNS Namespaces: If you create a private namespace (which only resolves inside your specific AWS VPC), you can use literally any name you want. You do not need to purchase or register it. For example, you could name it internal.system, corp.local, or secure-backend.net.
-* Public DNS Namespaces: If you want the DNS name to be resolvable on the public internet, you must use a real domain that you actually own and have hosted in Amazon Route 53 (like api.yourdomain.com).  
+* Public DNS Namespaces: If you want the DNS name to be resolvable on the public internet, you must use a real domain that you actually own and have hosted on Amazon Route 53 (like api.yourdomain.com). If your domain name is registered with a third-party registrar, point your domain registrar's Name Servers (NS) to the four Route 53 Name Servers listed in your hosted zone's NS record.  
 
 ## Custom Health Checks 
 Custom Health Checks are a must if:
