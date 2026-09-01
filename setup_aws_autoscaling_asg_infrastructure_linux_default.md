@@ -237,7 +237,7 @@ test-api
 YES     
 ```  
 
-Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.  
+<mark>**Note:**</mark> To prevent charges for unused storage, manually delete the objects associated with the terminated ASG's s3 bucket `s3-asg1`, Navigate to S3 -> Buckets -> s3-asg1, select all the objects related to the terminated ASG, click Delete and enter the confirmation message for deletion.   
 
 # Testing Cloud Map Private DNS approach:
 AWS IAM account with permissions `AmazonEC2FullAccess`, `AmazonS3FullAccess`, `AWSCloudMapFullAccess` and below inline permissions.  
@@ -367,7 +367,7 @@ test-api
 YES     
 ```  
 
-Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.
+<mark>**Note:**</mark> To prevent charges for unused storage, manually delete the objects associated with the terminated ASG's s3 bucket `s3-asg1`, Navigate to S3 -> Buckets -> s3-asg1, select all the objects related to the terminated ASG, click Delete and enter the confirmation message for deletion. 
 
 # Testing Cloud Map Public DNS approach:
 AWS IAM account with permissions `AmazonEC2FullAccess`, `AmazonS3FullAccess`, `AWSCloudMapFullAccess` and below inline permissions.  
@@ -492,7 +492,7 @@ test-api
 YES     
 ```  
 
-Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.  
+<mark>**Note:**</mark> To prevent charges for unused storage, manually delete the objects associated with the terminated ASG's s3 bucket `s3-asg1`, Navigate to S3 -> Buckets -> s3-asg1, select all the objects related to the terminated ASG, click Delete and enter the confirmation message for deletion.  
 
 # Troubleshooting
 **Note**: Enter all example values without any trailing spaces. All the data in the above examples have trailing spaces, remove those trailing spaces if you are copy pasting.     
