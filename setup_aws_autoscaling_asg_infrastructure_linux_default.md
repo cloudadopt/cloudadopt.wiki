@@ -117,7 +117,7 @@ testASGTemplate1
 yes  
 yes   
 ```  
-Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.  
+<mark>Note:</mark>Manually cleanup files under `s3-asg1` bucket, S3 -> Buckets -> s3-asg1 in this page select all the objects related to the torn down ASG, click on Delete button and provide confirmation message for deletion.  
 
 # Testing Cloud Map approach:
 AWS IAM account with permissions `AmazonEC2FullAccess`, `AmazonS3FullAccess`, `AWSCloudMapFullAccess` and below inline permissions.  
