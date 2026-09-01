@@ -117,7 +117,7 @@ testASGTemplate1
 yes  
 yes   
 ```  
-<mark>**Note:**</mark> To prevent the cost for unused storage, manually delete the objects associated with the terminated ASG's s3 bucket `s3-asg1`, Navigate to S3 -> Buckets -> s3-asg1, select all the objects related to the terminated ASG, click Delete and enter the confirmation message for deletion.  
+<mark>**Note:**</mark> To prevent charges for unused storage, manually delete the objects associated with the terminated ASG's s3 bucket `s3-asg1`, Navigate to S3 -> Buckets -> s3-asg1, select all the objects related to the terminated ASG, click Delete and enter the confirmation message for deletion.  
 
 # Testing Cloud Map approach:
 AWS IAM account with permissions `AmazonEC2FullAccess`, `AmazonS3FullAccess`, `AWSCloudMapFullAccess` and below inline permissions.  
