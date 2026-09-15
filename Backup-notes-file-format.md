@@ -1,4 +1,4 @@
-**Backup notes format**
+**Backup notes format**  
 Backup notes file will have below format for Windows backups:
 
 `fileSystemPath F/D cloudLocationPath`
