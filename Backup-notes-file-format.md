@@ -1,23 +1,25 @@
-# Backup notes format  
+# Backup notes format 
+## Windows backup notes format 
 Backup notes file will have below format for Windows backups:
 
 ```
 fileSystemPath F/D cloudLocationPath
 ```
-
+## Linux backup notes format
 Backup notes file will have below format for Linux backups:
 
 ```
 fileSystemPath F/D cloudLocationPath ownername:ownergroupname permissions
 ```
 
+## Field Definitions
 fileSystemPath - The filesystem location of the file or directory  
 cloudLocationPath - The Cloud location of the file or directory  
 F - file  
-D - Directory. Directories will be represented in zip format for Windows backups and in tar.gz format for Linux backups
-ownername - Owner user name 
-ownergroupname - Owner user group name
-permissions - Three-digit security permissions for owner, ownergroup and other users.
+D - Directory. Directories will be represented in zip format for Windows backups and in tar.gz format for Linux backups  
+ownername - Owner user name   
+ownergroupname - Owner user group name  
+permissions - Three-digit security permissions for owner, ownergroup and other users.  
 
 # Examples
 
