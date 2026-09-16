@@ -2,7 +2,7 @@ At the beginning of a task execution or workflow execution, user will be prompte
 
 It is recommended user to first try Manual input, learn the sequence of inputs entered. 
 
-Prepare a text file with the sequence of inputs one per a line (to fallback to default value for a field, just create an empty line), create a cloudadopt scratchpad with this text file attached.
+Prepare a text file with the sequence of inputs one per a line (to fallback to default value for an input field, just create an empty line), create a cloudadopt scratchpad with this text file attached.
 
 Later on choose Automated input option and supply the above created scratchpad name and attachment name when prompted.
 
