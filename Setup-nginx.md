@@ -14,4 +14,4 @@ Run `backup_to_aws_s3_linux_default` or `backup_to_aws_s3_windows_default` Task 
 Run `setup_nginx_linux_default` or `setup_nginx_windows_default` Task based on Linux or Windows machine respectively.  
 When prompted for the Scratchpad and attachment name, provide the name of the Scratchpad and the name of its attached backup notes file created during the backup mentioned above.
 
-**Note:** Install Task will automatically open required ports at the OS level. If the target machine is AWS VM then user should ensure required ports are open in the Security Group. Refer https://github.com/cloudadopt/cloudadopt/wiki/AWS-VPC-Subnets-SecurityGroups for more details on Security Group configuration.
+**Note:** Above setup_nginx Tasks will automatically open required ports at the OS level. If the target machine is AWS VM then user should ensure required ports are open in the Security Group. Refer https://github.com/cloudadopt/cloudadopt/wiki/AWS-VPC-Subnets-SecurityGroups for more details on Security Group configuration.
