@@ -9,7 +9,8 @@ User can setup nginx automation by following below steps:
 3. Before running any of the CloudAdopt Tasks mentioned in the below sections first run `setup_aws_cli_linux_default` or  `setup_aws_cli_windows_default` based on the Linux or Windows machine respectively.
 
 ## Take backup
-This step is required to customize nginx, otherwise directly proceed to the below Install section.
+If you already have a successfully running nginx server then use this step to take backup of its configuration and dependency files.
+Otherwise directly proceed to the below [Install](#install-and-configure-nginx) section.
 
 Run `backup_to_aws_s3_linux_default` or `backup_to_aws_s3_windows_default` Task to take backup from Linux and Windows machines respectively. Backup Task output displays the Scratchpad Backup notes file name that got created. Refer to https://github.com/cloudadopt/cloudadopt/wiki/Backup-notes-file-format to understand more details about the Backup notes file.
 
