@@ -10,7 +10,7 @@ User can setup nginx automation by following below steps:
 
 ## Take backup
 If you already have a successfully running nginx server then use this step to take backup of its configuration and dependency files.
-Otherwise directly proceed to the below [Install](#install-and-configure-nginx) section.
+Otherwise directly proceed to the next section [Install](#install-and-configure-nginx).
 
 Run `backup_to_aws_s3_linux_default` or `backup_to_aws_s3_windows_default` Task to take backup from Linux and Windows machines respectively. Backup Task output displays the Scratchpad Backup notes file name that got created. Refer to https://github.com/cloudadopt/cloudadopt/wiki/Backup-notes-file-format to understand more details about the Backup notes file.
 
@@ -19,6 +19,138 @@ Run `setup_nginx_linux_default` or `setup_nginx_windows_default` Task based on L
 
 If you choose the default configuration option, Nginx will run on port 80 with its default settings.
 
-If you choose the custom configuration option then when prompted for the Scratchpad and attachment name provide the name of the Scratchpad and the name of its attached backup notes file created during [backup](#take-backup).
+If you choose the custom configuration option then when prompted for the Scratchpad and attachment name provide the name of the Scratchpad and the name of its attached backup notes file created during [backup](#take-backup). If new to nginx configuration, follow instructions in the below subsections.
+
+### nginx custom configuration  
+
+Assume you own `example.com` domain and have its certificate and key files `your_domain.crt`, `your_domain.key` ready. 
+Assuming you have `files` folder which has `web` folder containing all UI pages, compress `files` folder to `files.tar.gz`. 
+Assuming you have `prod` folder containing `your_domain.crt`, `your_domain.key` files, compress `prod` folder to `prod.tar.gz`.
+Assuming you have s3 bucket with name `mybucket`, visit AWS website (https://console.aws.amazon.com/console/home) navigate to S3 -> Buckets -> mybucket and upload `files.tar.gz`, `prod.tar.gz` files to the bucket.
+
+### nginx custom configuration on AWS Ubuntu VM 
+
+Create `nginx.conf` file with below content. 
+
+````
+user  ubuntu;
+worker_processes  1;
+
+events {
+    worker_connections  1024;
+}
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+
+    
+    sendfile        on;
+    
+    keepalive_timeout  65;
+
+    
+	server {
+		listen       443 ssl;
+        server_name  example.com www.example.com;
+		
+
+        location / {
+            root   /home/ubuntu/files/web;
+            index  index.html index.htm;
+        }
+		
+		
+		# SSL Certificate Files
+		ssl_certificate /etc/nginx/ssl/prod/your_domain.crt;
+		ssl_certificate_key /etc/nginx/ssl/prod/your_domain.key;
+
+		# SSL Protocols and Ciphers
+		ssl_protocols TLSv1.2 TLSv1.3;
+		ssl_ciphers HIGH:!aNULL:!MD5;
+
+		# redirect server error pages to the static page /50x.html
+        #
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
+
+        
+    }
+	
+}
+````
+Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad :
+
+```
+/home/ubuntu/files.tar.gz D s3://mybucket/files.tar.gz ubuntu:ubuntu 755
+/etc/nginx/ssl/prod.tar.gz D s3://mybucket/prod.tar.gz root:root 755
+/etc/nginx/nginx.conf F s3://mybucket/nginx.conf root:root 644 
+```
+
+### nginx custom configuration on AWS SLES, RHEL, Amazon Linux VMs  
+
+Create `nginx.conf` file with below content. 
+
+````
+user  ec2-user;
+worker_processes  1;
+
+events {
+    worker_connections  1024;
+}
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+
+    
+    sendfile        on;
+    
+    keepalive_timeout  65;
+
+    
+	server {
+		listen       443 ssl;
+        server_name  example.com www.example.com;
+		
+
+        location / {
+            root   /home/ec2-user/files/web;
+            index  index.html index.htm;
+        }
+		
+		
+		# SSL Certificate Files
+		ssl_certificate /etc/nginx/ssl/prod/your_domain.crt;
+		ssl_certificate_key /etc/nginx/ssl/prod/your_domain.key;
+
+		# SSL Protocols and Ciphers
+		ssl_protocols TLSv1.2 TLSv1.3;
+		ssl_ciphers HIGH:!aNULL:!MD5;
+
+		# redirect server error pages to the static page /50x.html
+        #
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
+
+        
+    }
+	
+}
+````
+Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad:
+
+```
+/home/ubuntu/files.tar.gz D s3://mybucket/files.tar.gz ec2-user:ec2-user 755
+/etc/nginx/ssl/prod.tar.gz D s3://mybucket/prod.tar.gz root:root 755
+/etc/nginx/nginx.conf F s3://mybucket/nginx.conf root:root 644 
+```
+
+
 
 **Note:** Above setup_nginx Tasks will automatically open required ports at the OS level. If the target machine is AWS VM then user should ensure required ports are open in the Security Group. Refer https://github.com/cloudadopt/cloudadopt/wiki/AWS-VPC-Subnets-SecurityGroups for more details on Security Group configuration.
+
