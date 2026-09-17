@@ -34,7 +34,7 @@ Create `nginx.conf` file with below content. Visit AWS website (https://console.
 
 ````
 user  ubuntu;
-worker_processes  1;
+worker_processes  auto;
 
 events {
     worker_connections  1024;
