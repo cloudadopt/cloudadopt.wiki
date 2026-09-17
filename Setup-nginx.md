@@ -30,7 +30,7 @@ Assuming you have s3 bucket with name `mybucket`, visit AWS website (https://con
 
 #### nginx custom configuration on AWS Ubuntu VM 
 
-Create `nginx.conf` file with below content. 
+Create `nginx.conf` file with below content. Visit AWS website (https://console.aws.amazon.com/console/home) navigate to S3 -> Buckets -> mybucket and upload `nginx.conf` file to the bucket.
 
 ````
 user  ubuntu;
@@ -91,7 +91,7 @@ Create a `backup.txt` file with below content and attach it to a CloudAdopt Scra
 
 #### nginx custom configuration on AWS SLES, RHEL, Amazon Linux VMs  
 
-Create `nginx.conf` file with below content. 
+Create `nginx.conf` file with below content. Visit AWS website (https://console.aws.amazon.com/console/home) navigate to S3 -> Buckets -> mybucket and upload `nginx.conf` file to the bucket.
 
 ````
 user  ec2-user;
