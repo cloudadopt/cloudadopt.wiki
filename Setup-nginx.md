@@ -30,7 +30,7 @@ Assuming you have s3 bucket with name `mybucket`, visit AWS website (https://con
 
 #### nginx custom configuration on AWS Ubuntu VM 
 
-Create `nginx.conf` file with below content. Visit AWS website (https://console.aws.amazon.com/console/home) navigate to S3 -> Buckets -> mybucket and upload `nginx.conf` file to the bucket.
+Create `nginx.conf` file with below content:
 
 ````
 user  ubuntu;
@@ -81,6 +81,13 @@ http {
 	
 }
 ````
+Assume you have `/home/ubuntu/files` folder which has `web` folder containing all UI pages. `files` directory and all sub Directories can have 755 permissions. Standard files can have 644 permissions. Compress `files` folder to `files.tar.gz`. 
+
+Assume you have `/etc/nginx/ssl/prod` folder containing `your_domain.crt`, `your_domain.key` files. `ssl`, `prod` directories can have 755 permissions. `your_domain.crt` can have 644 permissions. `your_domain.key` can have 600 permissions. Compress `prod` folder to `prod.tar.gz`.
+
+Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and upload `nginx.conf`, `files.tar.gz`, `prod.tar.gz` files to the bucket.
+
+
 Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad :
 
 ```
@@ -91,7 +98,7 @@ Create a `backup.txt` file with below content and attach it to a CloudAdopt Scra
 
 #### nginx custom configuration on AWS SLES, RHEL, Amazon Linux VMs  
 
-Create `nginx.conf` file with below content. Visit AWS website (https://console.aws.amazon.com/console/home) navigate to S3 -> Buckets -> mybucket and upload `nginx.conf` file to the bucket.
+Create `nginx.conf` file with below content:
 
 ````
 user  ec2-user;
@@ -142,6 +149,12 @@ http {
 	
 }
 ````
+Assume you have `/home/ec2-user/files` folder which has `web` folder containing all UI pages. `files` directory and all sub Directories can have 755 permissions. Standard files can have 644 permissions. Compress `files` folder to `files.tar.gz`. 
+
+Assume you have `/etc/nginx/ssl/prod` folder containing `your_domain.crt`, `your_domain.key` files. `ssl`, `prod` directories can have 755 permissions. `your_domain.crt` can have 644 permissions. `your_domain.key` can have 600 permissions. Compress `prod` folder to `prod.tar.gz`.
+
+Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and upload `nginx.conf`, `files.tar.gz`, `prod.tar.gz` files to the bucket.
+
 Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad:
 
 ```
