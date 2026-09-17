@@ -28,7 +28,7 @@ Assuming you have `files` folder which has `web` folder containing all UI pages,
 Assuming you have `prod` folder containing `your_domain.crt`, `your_domain.key` files, compress `prod` folder to `prod.tar.gz`.
 Assuming you have s3 bucket with name `mybucket`, visit AWS website (https://console.aws.amazon.com/console/home) navigate to S3 -> Buckets -> mybucket and upload `files.tar.gz`, `prod.tar.gz` files to the bucket.
 
-### nginx custom configuration on AWS Ubuntu VM 
+#### nginx custom configuration on AWS Ubuntu VM 
 
 Create `nginx.conf` file with below content. 
 
@@ -89,7 +89,7 @@ Create a `backup.txt` file with below content and attach it to a CloudAdopt Scra
 /etc/nginx/nginx.conf F s3://mybucket/nginx.conf root:root 644 
 ```
 
-### nginx custom configuration on AWS SLES, RHEL, Amazon Linux VMs  
+#### nginx custom configuration on AWS SLES, RHEL, Amazon Linux VMs  
 
 Create `nginx.conf` file with below content. 
 
