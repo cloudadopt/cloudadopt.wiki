@@ -24,9 +24,7 @@ If you choose the custom configuration option then when prompted for the Scratch
 ### nginx custom configuration  
 
 Assume you own `example.com` domain and have its certificate and key files `your_domain.crt`, `your_domain.key` ready. 
-Assuming you have `files` folder which has `web` folder containing all UI pages, compress `files` folder to `files.tar.gz`. 
-Assuming you have `prod` folder containing `your_domain.crt`, `your_domain.key` files, compress `prod` folder to `prod.tar.gz`.
-Assuming you have s3 bucket with name `mybucket`, visit AWS website (https://console.aws.amazon.com/console/home) navigate to S3 -> Buckets -> mybucket and upload `files.tar.gz`, `prod.tar.gz` files to the bucket.
+Assuming you have AWS s3 bucket with name `mybucket`.
 
 #### nginx custom configuration on AWS Ubuntu VM 
 
@@ -102,7 +100,7 @@ Create `nginx.conf` file with below content:
 
 ````
 user  ec2-user;
-worker_processes  1;
+worker_processes  auto;
 
 events {
     worker_connections  1024;
@@ -161,6 +159,69 @@ Create a `backup.txt` file with below content and attach it to a CloudAdopt Scra
 /home/ubuntu/files.tar.gz D s3://mybucket/files.tar.gz ec2-user:ec2-user 755
 /etc/nginx/ssl/prod.tar.gz D s3://mybucket/prod.tar.gz root:root 755
 /etc/nginx/nginx.conf F s3://mybucket/nginx.conf root:root 644 
+```
+
+#### nginx custom configuration on Windows  
+
+Create `nginx.conf` file with below content:
+
+````
+worker_processes  auto;
+
+events {
+    worker_connections  1024;
+}
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+
+    
+    sendfile        on;
+    
+    keepalive_timeout  65;
+
+    
+	server {
+		listen       443 ssl;
+        server_name  example.com www.example.com;
+		
+
+        location / {
+            root   C:/files/web;
+            index  index.html index.htm;
+        }
+		
+		
+		# SSL Certificate Files
+		ssl_certificate C:/files/your_domain.crt;
+		ssl_certificate_key C:/files/your_domain.key;
+
+		# SSL Protocols and Ciphers
+		ssl_protocols TLSv1.2 TLSv1.3;
+		ssl_ciphers HIGH:!aNULL:!MD5;
+
+		# redirect server error pages to the static page /50x.html
+        #
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
+
+        
+    }
+	
+}
+````
+Assume you have `C:/files` folder which has `your_domain.crt`, `your_domain.key` files and `web` folder containing all UI pages. Compress `files` folder to `files.zip` file. 
+
+Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and upload `nginx.conf`, `files.zip` files to the bucket.
+
+Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad:
+
+```
+C:\files.zip D s3://mybucket/files.zip
+C:\cloudadopt\software\nginx\conf\nginx.conf F s3://mybucket/nginx.conf 
 ```
 
 
