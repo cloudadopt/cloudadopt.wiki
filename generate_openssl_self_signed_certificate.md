@@ -34,7 +34,7 @@ IP.1 = 13.201.42.12
 
 ## Generate self-signed certificate
 
-Run `generate_openssl_self_signed_certificate_linux_default or `generate_openssl_self_signed_certificate_windows_default` task based on the Linux or Windows machine respectively. 
+Run `generate_openssl_self_signed_certificate_linux_default` or `generate_openssl_self_signed_certificate_windows_default` task based on the Linux or Windows machine respectively. 
 
 Enter below values in sequence when prompted for Linux:
 
