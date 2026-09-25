@@ -156,7 +156,7 @@ Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 
 Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad:
 
 ```
-/home/ubuntu/files.tar.gz D s3://mybucket/files.tar.gz ec2-user:ec2-user 755
+/home/ec2-user/files.tar.gz D s3://mybucket/files.tar.gz ec2-user:ec2-user 755
 /etc/nginx/ssl/prod.tar.gz D s3://mybucket/prod.tar.gz root:root 755
 /etc/nginx/nginx.conf F s3://mybucket/nginx.conf root:root 644 
 ```
