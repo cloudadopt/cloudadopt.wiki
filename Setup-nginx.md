@@ -24,7 +24,7 @@ If you choose the custom configuration option then when prompted for the Scratch
 ### nginx custom configuration  
 
 Assume you own `example.com` domain and have its certificate and key files `your_domain.crt`, `your_domain.key` ready. 
-Assuming you have AWS s3 bucket with name `mybucket`.
+Assume you have AWS s3 bucket with name `mybucket`.
 
 #### nginx custom configuration on AWS Ubuntu VM 
 
