@@ -56,4 +56,4 @@ openssl_config
 opensslconf.txt
 ````
 
-Upon successful run of the task, generated certificate and key files can be found at `/etc/nginx/ssl/prod/your_domain.crt`, `/etc/nginx/ssl/prod/your_domain.key` on Linux machine and `C:/files/your_domain.crt`, `C:/files/your_domain.key` on Windows machine.
+Upon successful run of the task, generated certificate and key files can be found at `/etc/nginx/ssl/prod/your_domain.crt`, `/etc/nginx/ssl/prod/your_domain.key` on Linux machine and `C:\files\your_domain.crt`, `C:\files\your_domain.key` on Windows machine.
