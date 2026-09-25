@@ -5,7 +5,7 @@
 
 Assume the self signed certificate has to be used with nginx server running on AWS VM with public ipaddress `13.201.42.12`. If `example.com` domain is not owned and nginx has to be reached directly by using ipaddress `13.201.42.12` then use `13.201.42.12` for CN field as shown below otherwise use `example.com` for CN field.
 
-Create a cloudadopt scratchpad with name `openssl_config` and file `opensslconf.txt` with below content.
+<mark>Create a cloudadopt scratchpad with name `openssl_config` and file `opensslconf.txt` with below content<mark>.
 
 ````
 [req]
