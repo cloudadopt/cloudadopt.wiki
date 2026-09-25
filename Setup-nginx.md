@@ -19,7 +19,7 @@ Run `setup_nginx_linux_default` or `setup_nginx_windows_default` Task based on L
 
 If you choose the default configuration option, Nginx will run on port 80 with its default settings.
 
-If you choose the custom configuration option then when prompted for the Scratchpad and attachment name provide the name of the Scratchpad and the name of its attached backup notes file created during [backup](#take-backup). Assuming `backup_nginx` is the scrachpad and `backup-notes-nginx-ubuntu.txt`, `backup-notes-nginx-windows.txt` are the corresponding backup notes files for Linux and Windows respectively,
+If you choose the custom configuration option then when prompted for the Scratchpad and attachment name provide the name of the Scratchpad and the name of its attached backup notes file created during [backup](#take-backup). Assuming `backup_nginx` is the scrachpad and `backup-notes-nginx-linux.txt`, `backup-notes-nginx-windows.txt` are the corresponding backup notes files created during [backup](#take-backup) on Linux and Windows VMs respectively,
 
 Enter below values in sequence when prompted for Linux:
 
@@ -28,7 +28,7 @@ Enter below values in sequence when prompted for Linux:
 
 
 backup_nginx
-backup-notes-nginx-ubuntu.txt
+backup-notes-nginx-linux.txt
 ````
 
 In case of windows enter below values in sequence when prompted:
@@ -39,7 +39,7 @@ In case of windows enter below values in sequence when prompted:
 backup_nginx
 backup-notes-nginx-windows.txt
 ````
-If new to nginx configuration, follow instructions in the below subsections.
+If new to nginx configuration to know what files to be backed up follow instructions in the below subsections.
 
 ### nginx custom configuration  
 
@@ -107,7 +107,7 @@ Assume you have `/etc/nginx/ssl/prod` folder containing `your_domain.crt`, `your
 Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and <mark>upload `nginx.conf`, `files.tar.gz`, `prod.tar.gz` files to the bucket<mark>.
 
 
-Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad :
+Create a `backup-notes-nginx-linux.txt` file with below content and attach it to a `backup_nginx` Scratchpad :
 
 ```
 /home/ubuntu/files.tar.gz D s3://mybucket/files.tar.gz ubuntu:ubuntu 755
@@ -174,7 +174,7 @@ Assume you have `/etc/nginx/ssl/prod` folder containing `your_domain.crt`, `your
 
 Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and <mark>upload `nginx.conf`, `files.tar.gz`, `prod.tar.gz` files to the bucket<mark>.
 
-Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad:
+Create a `backup-notes-nginx-linux.txt` file with below content and attach it to a `backup_nginx` Scratchpad:
 
 ```
 /home/ec2-user/files.tar.gz D s3://mybucket/files.tar.gz ec2-user:ec2-user 755
@@ -238,7 +238,7 @@ Assume you have `C:/files` folder which has `your_domain.crt`, `your_domain.key`
 
 Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and <mark>upload `nginx.conf`, `files.zip` files to the bucket<mark>.
 
-Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad:
+Create a `backup-notes-nginx-windows.txt` file with below content and attach it to a `backup_nginx` Scratchpad:
 
 ```
 C:\files.zip D s3://mybucket/files.zip
