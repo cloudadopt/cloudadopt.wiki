@@ -49,8 +49,8 @@ opensslconf.txt
 In case of windows enter below values in sequence when prompted:
 ````
 C:\cloudadopt\opensslconfig.cnf
-C:/files/your_domain.crt
-C:/files/your_domain.key
+C:\files\your_domain.crt
+C:\files\your_domain.key
 365
 openssl_config
 opensslconf.txt
