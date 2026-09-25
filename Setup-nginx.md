@@ -19,7 +19,7 @@ Run `setup_nginx_linux_default` or `setup_nginx_windows_default` Task based on L
 
 If you choose the default configuration option, Nginx will run on port 80 with its default settings.
 
-If you choose the custom configuration option then when prompted for the Scratchpad and attachment name provide the name of the Scratchpad and the name of its attached backup notes file created during [backup](#take-backup). Assuming `backup_nginx_linux` is the scrachpad and `backup-notes-nginx-linux.txt` is the backup notes file on Linux, `backup_nginx_windows` is the scrachpad and `backup-notes-nginx-windows.txt` is the corresponding backup notes file created during [backup](#take-backup) on Windows VMs respectively,
+If you choose the custom configuration option then when prompted for the Scratchpad and attachment name provide the name of the Scratchpad and the name of its attached backup notes file created during [backup](#take-backup). Assuming `backup_nginx_linux` is the scrachpad and `backup-notes-nginx-linux.txt` is the backup notes file on Linux, `backup_nginx_windows` is the scrachpad and `backup-notes-nginx-windows.txt` is the backup notes file on Windows created during [backup](#take-backup),
 
 Enter below values in sequence when prompted for Linux:
 
