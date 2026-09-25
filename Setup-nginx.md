@@ -83,7 +83,7 @@ Assume you have `/home/ubuntu/files` folder which has `web` folder containing al
 
 Assume you have `/etc/nginx/ssl/prod` folder containing `your_domain.crt`, `your_domain.key` files. `ssl`, `prod` directories can have 755 permissions. `your_domain.crt` can have 644 permissions. `your_domain.key` can have 600 permissions. Compress `prod` folder to `prod.tar.gz`.
 
-Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and upload `nginx.conf`, `files.tar.gz`, `prod.tar.gz` files to the bucket.
+Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and <mark>upload `nginx.conf`, `files.tar.gz`, `prod.tar.gz` files to the bucket<mark>.
 
 
 Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad :
@@ -151,7 +151,7 @@ Assume you have `/home/ec2-user/files` folder which has `web` folder containing 
 
 Assume you have `/etc/nginx/ssl/prod` folder containing `your_domain.crt`, `your_domain.key` files. `ssl`, `prod` directories can have 755 permissions. `your_domain.crt` can have 644 permissions. `your_domain.key` can have 600 permissions. Compress `prod` folder to `prod.tar.gz`.
 
-Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and upload `nginx.conf`, `files.tar.gz`, `prod.tar.gz` files to the bucket.
+Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and <mark>upload `nginx.conf`, `files.tar.gz`, `prod.tar.gz` files to the bucket<mark>.
 
 Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad:
 
@@ -215,7 +215,7 @@ http {
 ````
 Assume you have `C:/files` folder which has `your_domain.crt`, `your_domain.key` files and `web` folder containing all UI pages. Compress `files` folder to `files.zip` file. 
 
-Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and upload `nginx.conf`, `files.zip` files to the bucket.
+Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 -> Buckets -> mybucket and <mark>upload `nginx.conf`, `files.zip` files to the bucket<mark>.
 
 Create a `backup.txt` file with below content and attach it to a CloudAdopt Scratchpad:
 
