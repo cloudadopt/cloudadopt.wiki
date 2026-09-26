@@ -69,7 +69,7 @@ Assume you have `/home/ubuntu/files` folder which has `web` folder containing al
 
 Assume you have `/etc/nginx/ssl/prod` folder containing `your_domain.crt`, `your_domain.key` files. `ssl`, `prod` directories can have 755 permissions. `your_domain.crt` can have 644 permissions. `your_domain.key` can have 600 permissions.
 
-Next run backup, refer run backup sub section.
+Next [run backup](#run-backup).
 
 #### nginx custom configuration on AWS SLES, RHEL, Amazon Linux VMs  
 
@@ -128,7 +128,7 @@ Assume you have `/home/ec2-user/files` folder which has `web` folder containing 
 
 Assume you have `/etc/nginx/ssl/prod` folder containing `your_domain.crt`, `your_domain.key` files. `ssl`, `prod` directories can have 755 permissions. `your_domain.crt` can have 644 permissions. `your_domain.key` can have 600 permissions.
 
-Next run backup, refer run backup sub section.
+Next [run backup](#run-backup).
 
 #### nginx custom configuration on Windows  
 
@@ -184,7 +184,7 @@ http {
 ````
 Assume you have `C:/files` folder which has `your_domain.crt`, `your_domain.key` files and `web` folder containing all UI pages.
 
-Next run backup, refer run backup sub section.
+Next [run backup](#run-backup).
 
 ### Run backup
 Run `backup_to_aws_s3_linux_default` or `backup_to_aws_s3_windows_default` Task to take backup from Linux and Windows machines respectively.
