@@ -12,8 +12,6 @@ User can setup nginx automation by following below steps:
 
 Assume you own `example.com` domain and have its certificate and key files `your_domain.crt`, `your_domain.key` ready. To generate self signed certificate refer https://github.com/cloudadopt/cloudadopt/wiki/generate_openssl_self_signed_certificate
 
-Assume you have AWS s3 bucket with name `mybucket`.
-
 #### nginx custom configuration on AWS Ubuntu VM 
 
 Create `/etc/nginx/nginx.conf` file with root:root 644 permissions and below content :
@@ -189,9 +187,9 @@ Assume you have `C:/files` folder which has `your_domain.crt`, `your_domain.key`
 Next run backup, refer run backup sub section.
 
 ### Run backup
-Run `backup_to_aws_s3_linux_default` or `backup_to_aws_s3_windows_default` Task to take backup from Linux and Windows machines respectively. Refer to https://github.com/cloudadopt/cloudadopt/wiki/Backup-notes-file-format to understand more details about the Backup notes file format.
+Run `backup_to_aws_s3_linux_default` or `backup_to_aws_s3_windows_default` Task to take backup from Linux and Windows machines respectively.
 
-Enter below values in sequence when prompted for Linux:
+Enter below values in sequence when prompted for Linux. This will backup `/home/ec2-user/files,/etc/nginx/ssl/prod,/etc/nginx/nginx.conf` to s3 `mybucket` `nginx/linux` directory and create cloudadopt scratchpad `backup_nginx_linux` with backup notes files `backup-notes-nginx-linux.txt`:
 
 ````
 mybucket
@@ -201,7 +199,7 @@ backup-notes-nginx-linux.txt
 backup_nginx_linux
 ````
 
-Enter below values in sequence when prompted for Windows:
+Enter below values in sequence when prompted for Windows. This will backup `C:\files,C:\cloudadopt\software\nginx\conf\nginx.conf` to s3 `mybucket` `nginx/windows` directory and create cloudadopt scratchpad `backup_nginx_windows` with backup notes files `backup-notes-nginx-windows.txt`:
 
 ````
 mybucket
@@ -210,6 +208,8 @@ C:\files,C:\cloudadopt\software\nginx\conf\nginx.conf
 backup-notes-nginx-windows.txt
 backup_nginx_windows
 ````
+
+Note: S3 bucket name `mybucket` should be universally unique. Refer to https://github.com/cloudadopt/cloudadopt/wiki/Backup-notes-file-format to understand more details about the Backup notes file format
 
 ## Install and configure nginx
 Run `setup_nginx_linux_default` or `setup_nginx_windows_default` Task based on Linux or Windows machine respectively.  
