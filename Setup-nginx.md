@@ -8,7 +8,7 @@ User can setup nginx automation by following below steps:
 3. Before running any of the CloudAdopt Tasks mentioned in the below sections first run `setup_aws_cli_linux_default` or  `setup_aws_cli_windows_default` based on the Linux or Windows machine respectively.
 
 ## Take backup
-### nginx custom configuration  
+### prepare backup files  
 
 Assume you own `example.com` domain and have its certificate and key files `your_domain.crt`, `your_domain.key` ready. To generate self signed certificate refer https://github.com/cloudadopt/cloudadopt/wiki/generate_openssl_self_signed_certificate
 
