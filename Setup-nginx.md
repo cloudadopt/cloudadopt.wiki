@@ -1,7 +1,6 @@
 User can setup nginx automation by following below steps:
 1. Take backup of a successfully running nginx configuration and dependency files.
-2. Install nginx.
-3. Configure nginx by Restoring the backup taken in step 1.
+2. Install nginx and configure it by restoring backup taken in step 1.
 
 ## Prerequisites
 1. AWS IAM account with permissions AmazonEC2FullAccess, AmazonS3FullAccess. Visit AWS website (https://console.aws.amazon.com/console/home), IAM -> IAM Users then create User with required permissions.
@@ -14,31 +13,22 @@ Otherwise directly proceed to the next section [Install](#install-and-configure-
 
 Run `backup_to_aws_s3_linux_default` or `backup_to_aws_s3_windows_default` Task to take backup from Linux and Windows machines respectively. Backup Task output displays the Scratchpad Backup notes file name that got created. Refer to https://github.com/cloudadopt/cloudadopt/wiki/Backup-notes-file-format to understand more details about the Backup notes file.
 
-## Install and configure nginx
-Run `setup_nginx_linux_default` or `setup_nginx_windows_default` Task based on Linux or Windows machine respectively.  
-
-If you choose the default configuration option, Nginx will run on port 80 with its default settings.
-
-If you choose the custom configuration option then when prompted for the Scratchpad and attachment name provide the name of the Scratchpad and the name of its attached backup notes file created during [backup](#take-backup). Assuming `backup_nginx_linux` is the scrachpad and `backup-notes-nginx-linux.txt` is the backup notes file on Linux, `backup_nginx_windows` is the scrachpad and `backup-notes-nginx-windows.txt` is the backup notes file on Windows created during [backup](#take-backup),
-
-Enter below values in sequence when prompted for Linux:
-
 ````
-1
-
-
-backup_nginx
+mybucket
+nginx/linux
+/home/ec2-user/files,/etc/nginx/ssl/prod,/etc/nginx/nginx.conf
 backup-notes-nginx-linux.txt
+backup_nginx_linux
 ````
 
-In case of windows enter below values in sequence when prompted:
-
 ````
-1
-
-backup_nginx
+mybucket
+nginx/windows
+C:\files,C:\cloudadopt\software\nginx\conf\nginx.conf
 backup-notes-nginx-windows.txt
+backup_nginx_windows
 ````
+
 If new to nginx configuration to know what files to be backed up follow instructions in the below subsections.
 
 ### nginx custom configuration  
@@ -110,9 +100,9 @@ Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 
 Create a `backup-notes-nginx-linux.txt` file with below content and attach it to a `backup_nginx_linux` Scratchpad :
 
 ```
-/home/ubuntu/files.tar.gz D s3://mybucket/files.tar.gz ubuntu:ubuntu 755
-/etc/nginx/ssl/prod.tar.gz D s3://mybucket/prod.tar.gz root:root 755
-/etc/nginx/nginx.conf F s3://mybucket/nginx.conf root:root 644 
+/home/ubuntu/files.tar.gz D s3://mybucket/nginx/linux/files.tar.gz ubuntu:ubuntu 755
+/etc/nginx/ssl/prod.tar.gz D s3://mybucket/nginx/linux/prod.tar.gz root:root 755
+/etc/nginx/nginx.conf F s3://mybucket/nginx/linux/nginx.conf root:root 644 
 ```
 
 #### nginx custom configuration on AWS SLES, RHEL, Amazon Linux VMs  
@@ -177,9 +167,9 @@ Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 
 Create a `backup-notes-nginx-linux.txt` file with below content and attach it to a `backup_nginx_linux` Scratchpad:
 
 ```
-/home/ec2-user/files.tar.gz D s3://mybucket/files.tar.gz ec2-user:ec2-user 755
-/etc/nginx/ssl/prod.tar.gz D s3://mybucket/prod.tar.gz root:root 755
-/etc/nginx/nginx.conf F s3://mybucket/nginx.conf root:root 644 
+/home/ec2-user/files.tar.gz D s3://mybucket/nginx/linux/files.tar.gz ec2-user:ec2-user 755
+/etc/nginx/ssl/prod.tar.gz D s3://mybucket/nginx/linux/prod.tar.gz root:root 755
+/etc/nginx/nginx.conf F s3://mybucket/nginx/linux/nginx.conf root:root 644 
 ```
 
 #### nginx custom configuration on Windows  
@@ -241,9 +231,36 @@ Visit AWS website (https://console.aws.amazon.com/console/home). Navigate to S3 
 Create a `backup-notes-nginx-windows.txt` file with below content and attach it to a `backup_nginx_windows` Scratchpad:
 
 ```
-C:\files.zip D s3://mybucket/files.zip
-C:\cloudadopt\software\nginx\conf\nginx.conf F s3://mybucket/nginx.conf 
+C:\files.zip D s3://mybucket/nginx/windows/files.zip
+C:\cloudadopt\software\nginx\conf\nginx.conf F s3://mybucket/nginx/windows/nginx.conf 
 ```
+
+
+## Install and configure nginx
+Run `setup_nginx_linux_default` or `setup_nginx_windows_default` Task based on Linux or Windows machine respectively.  
+
+If you choose the default configuration option, Nginx will run on port 80 with its default settings.
+
+If you choose the custom configuration option then when prompted for the Scratchpad and attachment name provide the name of the Scratchpad and the name of its attached backup notes file created during [backup](#take-backup). Assuming `backup_nginx_linux` is the scrachpad and `backup-notes-nginx-linux.txt` is the backup notes file on Linux, `backup_nginx_windows` is the scrachpad and `backup-notes-nginx-windows.txt` is the backup notes file on Windows created during [backup](#take-backup),
+
+Enter below values in sequence when prompted for Linux:
+
+````
+1
+
+
+backup_nginx
+backup-notes-nginx-linux.txt
+````
+
+In case of windows enter below values in sequence when prompted:
+
+````
+1
+
+backup_nginx
+backup-notes-nginx-windows.txt
+````
 
 
 
