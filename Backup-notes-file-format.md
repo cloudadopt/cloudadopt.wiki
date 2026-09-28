@@ -3,13 +3,13 @@
 Backup notes file will have below format for Windows backups:
 
 ```
-fileSystemPath F/D cloudLocationPath
+"fileSystemPath" F/D "cloudLocationPath"
 ```
 ## Linux backup notes format
 Backup notes file will have below format for Linux backups:
 
 ```
-fileSystemPath F/D cloudLocationPath ownername:ownergroupname permissions
+"fileSystemPath" F/D "cloudLocationPath" ownername:ownergroupname permissions
 ```
 
 ## Field Definitions
@@ -28,7 +28,7 @@ permissions - Three-digit security permissions for owner, ownergroup and other u
 Backup of `/etc/nginx/ssl/prod` directory on Linux will show up as below in the Backup notes file:
 
 ```
-/etc/nginx/ssl/prod.tar.gz D s3://srinj63u-backup/prod.tar.gz root:root 755 
+"/etc/nginx/ssl/prod.tar.gz" D "s3://srinj63u-backup/prod.tar.gz" root:root 755 
 ```
 
 ## Linux File Backup notes 
@@ -36,5 +36,5 @@ Backup of `/etc/nginx/ssl/prod` directory on Linux will show up as below in the 
 Backup of `/etc/nginx/nginx.conf` file on Linux will show up as below in the Backup notes file: 
 
 ```
-/etc/nginx/nginx.conf F s3://srinj63u-backup/nginx-ubuntu2.conf root:root 644
+"/etc/nginx/nginx.conf" F "s3://srinj63u-backup/nginx-ubuntu2.conf" root:root 644
 ```
