@@ -22,6 +22,6 @@ testBackupNotesWindows.txt
 testBackupWindows
 ````
 
-**Note:** <mark>S3 bucket name mybucket should be universally unique across all AWS users, choose a unique bucket name.</mark> Refer to https://github.com/cloudadopt/cloudadopt/wiki/Backup-notes-file-format to understand more details about the Backup notes file format
+**Note:** <mark>S3 bucket name mybucket should be universally unique across all AWS users, choose a unique bucket name.</mark> 
 
-**Note:** <mark>This task creates a new scratchpad with attached backup notes. Because scratchpad names must be unique per user, you should either choose a different name for each run or delete the scratchpad from the previous run before starting a new one.<mark>
+**Note:** <mark>This task creates a new scratchpad with attached backup notes. Because scratchpad names must be unique per user, you should either choose a different name for each run or delete the scratchpad from the previous run before starting a new one.<mark> Refer to https://github.com/cloudadopt/cloudadopt/wiki/Backup-notes-file-format to understand more details about the Backup notes file format.
