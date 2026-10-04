@@ -1,5 +1,6 @@
 ## Prerequisites
 1. This task must be executed on a machine with openssl already installed. If not already installed, run `setup_openssl_windows_default` or `setup_openssl_windows_default` task based on the Linux or Windows machine respectively.
+2. Before running any of the CloudAdopt Tasks mentioned in the below sections first run setup_aws_cli_linux_default or setup_aws_cli_windows_default based on the Linux or Windows machine respectively.
 
 ## openssl configuration file
 
@@ -39,21 +40,21 @@ Run `generate_openssl_self_signed_certificate_linux_default` or `generate_openss
 Enter below values in sequence when prompted for Linux:
 
 ````
-/tmp/opensslconfig.cnf
+1
+s3://mybucket/openssl/opensslconf.txt
+/tmp/opensslconfig.cnf ubuntu:ubuntu 644
 /etc/nginx/ssl/prod/your_domain.crt
 /etc/nginx/ssl/prod/your_domain.key
 365
-openssl_config
-opensslconf.txt
 ````
 In case of windows enter below values in sequence when prompted:
 ````
+1
+s3://srinj63u-backup/openssl/opensslconf.txt
 C:\cloudadopt\opensslconfig.cnf
 C:\files\your_domain.crt
 C:\files\your_domain.key
 365
-openssl_config
-opensslconf.txt
 ````
 
 Upon successful run of the task, generated certificate and key files can be found at `/etc/nginx/ssl/prod/your_domain.crt`, `/etc/nginx/ssl/prod/your_domain.key` on Linux machine and `C:\files\your_domain.crt`, `C:\files\your_domain.key` on Windows machine.
