@@ -50,7 +50,7 @@ s3://mybucket/openssl/opensslconf.txt
 In case of windows enter below values in sequence when prompted:
 ````
 1
-s3://srinj63u-backup/openssl/opensslconf.txt
+s3://mybucket/openssl/opensslconf.txt
 C:\cloudadopt\opensslconfig.cnf
 C:\files\your_domain.crt
 C:\files\your_domain.key
