@@ -216,25 +216,27 @@ Run `setup_nginx_linux_default` or `setup_nginx_windows_default` Task based on L
 
 If you choose the default configuration option, Nginx will run on port 80 with its default settings.
 
-If you choose the custom configuration option then when prompted for the Scratchpad and attachment name provide the name of the Scratchpad and the name of its attached backup notes file created during [backup](#take-backup). Assuming `backup_nginx_linux` is the scrachpad and `backup-notes-nginx-linux.txt` is the backup notes file on Linux, `backup_nginx_windows` is the scrachpad and `backup-notes-nginx-windows.txt` is the backup notes file on Windows created during [backup](#take-backup),
+If you choose the custom configuration option then when prompted enter Backup notes file created during [backup](#take-backup) and its S3 bucket name, folder. Assuming S3 `mybucket` `nginx/linux` folder has the `backup-notes-nginx-linux.txt` backup notes file for Linux, S3 `mybucket` `nginx/windows` folder has the `backup-notes-nginx-windows.txt` backup notes file for Windows created during [backup](#take-backup),
 
 Enter below values in sequence when prompted for Linux:
 
 ````
 1
-
-
-backup_nginx
+mybucket
+nginx/linux
 backup-notes-nginx-linux.txt
+
+
 ````
 
 In case of windows enter below values in sequence when prompted:
 
 ````
 1
-
-backup_nginx
+mybucket
+nginx/windows
 backup-notes-nginx-windows.txt
+
 ````
 
 
