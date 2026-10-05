@@ -189,29 +189,27 @@ Next [run backup](#run-backup).
 ### Run backup
 Run `backup_to_aws_s3_linux_default` or `backup_to_aws_s3_windows_default` Task to take backup from Linux and Windows machines respectively.
 
-Enter below values in sequence when prompted for Linux. This will backup `/home/ec2-user/files,/etc/nginx/ssl/prod,/etc/nginx/nginx.conf` to s3 `mybucket` `nginx/linux` directory and create cloudadopt scratchpad `backup_nginx_linux` with backup notes files `backup-notes-nginx-linux.txt`:
+Enter below values in sequence when prompted for Linux. This will backup `/home/ec2-user/files,/etc/nginx/ssl/prod,/etc/nginx/nginx.conf` to s3 `mybucket` `nginx/linux` directory and create backup notes file `backup-notes-nginx-linux.txt` under the same s3 bucket directory:
 
 ````
 mybucket
 nginx/linux
 /home/ec2-user/files,/etc/nginx/ssl/prod,/etc/nginx/nginx.conf
 backup-notes-nginx-linux.txt
-backup_nginx_linux
 ````
 
-Enter below values in sequence when prompted for Windows. This will backup `C:\files,C:\cloudadopt\software\nginx\conf\nginx.conf` to s3 `mybucket` `nginx/windows` directory and create cloudadopt scratchpad `backup_nginx_windows` with backup notes files `backup-notes-nginx-windows.txt`:
+Enter below values in sequence when prompted for Windows. This will backup `C:\files,C:\cloudadopt\software\nginx\conf\nginx.conf` to s3 `mybucket` `nginx/windows` directory and create backup notes file `backup-notes-nginx-windows.txt` under the same s3 bucket directory:
 
 ````
 mybucket
 nginx/windows
 C:\files,C:\cloudadopt\software\nginx\conf\nginx.conf
 backup-notes-nginx-windows.txt
-backup_nginx_windows
 ````
 
 **Note:** <mark>S3 bucket name `mybucket` should be universally unique across all AWS users, choose a unique bucket name, bucket and directories get created if they do not exist.</mark> 
 
-**Note:** <mark>This task creates a new scratchpad with attached backup notes. Because scratchpad names must be unique per user, you should either choose a different name for each run or delete the scratchpad from the previous run before starting a new one.</mark> Refer to https://github.com/cloudadopt/cloudadopt/wiki/Backup-notes-file-format to understand more details about the Backup notes file format.
+**Note:** <mark>This task creates backup notes file under S3 `mybucket` `nginx/linux` or `nginx/windows` directory respectively<mark> Refer to https://github.com/cloudadopt/cloudadopt/wiki/Backup-notes-file-format to understand more details about the Backup notes file format.
 
 ## Install and configure nginx
 Run `setup_nginx_linux_default` or `setup_nginx_windows_default` Task based on Linux or Windows machine respectively.  
