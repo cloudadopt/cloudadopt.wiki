@@ -6,7 +6,7 @@ Run `backup_to_aws_s3_linux_default` or `backup_to_aws_s3_widnows_default` Tasks
 3. Before running any of the CloudAdopt Tasks mentioned in the below sections first run setup_aws_cli_linux_default or setup_aws_cli_windows_default based on the Linux or Windows machine respectively.
 
 ## Linux example: ##
-To backup `/home/ubuntu/test space` (this can be comma separated list when multiple files, directories to be backed up) directory to s3 bucket `mybucket` `test` directory and create backup notes file `testBackupNotesLinux.txt`, enter below values in sequence when prompted:
+To backup `/home/ubuntu/test space` (this can be comma separated list when multiple files, directories to be backed up) directory to s3 bucket `mybucket` `test` directory and create backup notes file `testBackupNotesLinux.txt` under the same s3 bucket directory, enter below values in sequence when prompted:
 
 ````
 mybucket
@@ -16,7 +16,7 @@ testBackupNotesLinux.txt
 ````
 
 ## Windows example: ##
-To backup `C:\files` directory and `C:\test.txt` file to AWS S3 bucket `mybucket` `test` directory and create backup notes file `testBackupNotesWindows.txt`, enter below values in sequence when prompted:
+To backup `C:\files` directory and `C:\test.txt` file to AWS S3 bucket `mybucket` `test` directory and create backup notes file `testBackupNotesWindows.txt` under the same s3 bucket directory, enter below values in sequence when prompted:
 
 ````
 mybucket
