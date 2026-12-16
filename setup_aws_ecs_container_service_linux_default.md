@@ -1,7 +1,10 @@
-**Prerequisites:** AWS IAM account with permissions AmazonECS_FullAccess, ElasticLoadBalancingFullAccess and inline permissions mentioned in the Testing section. This task must be executed on a machine with the AWS CLI and jq already installed.
+# Prerequisites 
+AWS IAM account with permissions AmazonECS_FullAccess, ElasticLoadBalancingFullAccess and inline permissions mentioned in the Testing section. This task must be executed on a machine with the AWS CLI and jq already installed.
 
-****Note:**** AWS charges Load Balancer at hourly rate and traffic. Delete Load Balancer if not needed. 
+# Note 
+AWS charges Load Balancer at hourly rate and traffic. Delete Load Balancer if not needed. 
 
+# Task description
 This task accepts an ECS container task definition file as input. It orchestrates the AWS environment by automatically provisioning the necessary Load Balancer, ECS Cluster, then launching or updating the ECS Service for the specified task if they do not already exist.
 
 Supported launch types: 
@@ -23,7 +26,7 @@ In the EC2 launch type, tasks are run on Amazon EC2 instances registered to your
 
 A single task can have multiple containers, all those containers are placed together on the exact same underlying host, all share the same lifecycle (they are started and stopped together), the same network interface.
 
-**Testing:**  
+# Testing   
 AWS IAM account with permissions AmazonECS_FullAccess, ElasticLoadBalancingFullAccess and below inline permissions. 
 
 Visit AWS website (https://console.aws.amazon.com/console/home), create below inline policy named `AllowCloudWatchLogsFromEC2Instance` for the IAM user used with CloudAdopt:  
