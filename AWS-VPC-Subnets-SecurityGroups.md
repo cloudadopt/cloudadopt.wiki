@@ -13,7 +13,7 @@ Default ACL allows inbound traffic from internet on all ports and outbound traff
 
 For every VPC, there is a default main Route table. A VPC can have many Route tables.  
 
-For default VPC, there will be a default Route table with a route to default IGW. For custom created VPC there is no IGW, IGW has to be explicitly created and connect to a route in Route table. A VPC can have only one IGW.  
+For default VPC, there will be a default Route table with a route to default IGW. For custom created VPC there is no IGW, IGW has to be explicitly created and connected to a route in Route table. A VPC can have only one IGW.  
 
 AWS console -> vpcs -> select a vpc -> resource map tab shows links between Subnets - Route table - Gateway. Links will not be present if they are not mapped to each other.
 
