@@ -296,7 +296,7 @@ Visit AWS website (https://console.aws.amazon.com/console/home), create below in
 	]
 }    
 ```  
-Create a VPC with 2 Subnets and 2 Security Groups following instructions at https://github.com/cloudadopt/cloudadopt/wiki/AWS-VPC-Subnets-SecurityGroups   
+Create a VPC with 2 Subnets and 2 Security Groups following instructions at https://github.com/cloudadopt/cloudadopt/wiki/AWS-VPC-Subnets-SecurityGroups. Also refer [Custom Health Checks](#Custom-Health-Checks) for VPC specific instructions like VPC should have DNS hostnames enabled   
 * Assume a VPC `vpc-0d038be0a605d38c2` with subnets `subnet-06b5211a1a82fc0f3`,`subnet-06df98bdcc0e93890` exists.  
 * Assume security group ID  `sg-04318e691ce33fdc2` with name `test sg3` allowing incoming traffic on port 8082 and allowing all outbound traffic exists.  
 * Assume security group ID  `sg-04860980c81d9d25a` with name `test sg2` allowing incoming traffic on port 80, allowing incoming traffic on port 443 from the same Security Group and allowing all outbound traffic exists.   
